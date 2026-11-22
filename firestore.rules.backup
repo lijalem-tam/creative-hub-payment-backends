@@ -1,0 +1,235 @@
+
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /* =====================================
+       AUTHENTICATION HELPERS
+    ===================================== */
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return signedIn()
+        && exists(
+          /databases/$(database)/documents/users/$(request.auth.uid)
+        )
+        && get(
+          /databases/$(database)/documents/users/$(request.auth.uid)
+        ).data.role == 'admin';
+    }
+
+
+    /* =====================================
+       USER ACCOUNTS
+    ===================================== */
+
+    match /users/{uid} {
+
+      allow create: if isOwner(uid)
+        && request.resource.data.role == 'creator'
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.accountStatus == 'active';
+
+      allow read: if isOwner(uid) || isAdmin();
+
+      allow update: if isAdmin()
+        || (
+          isOwner(uid)
+          && request.resource.data.diff(resource.data)
+            .affectedKeys()
+            .hasOnly([
+              'name',
+              'phone',
+              'location',
+              'category',
+              'bio',
+              'portfolioItems',
+              'updatedAt'
+            ])
+        );
+
+      allow delete: if isAdmin();
+    }
+
+
+    /* =====================================
+       CREATOR APPLICATIONS
+    ===================================== */
+
+    match /applications/{applicationId} {
+
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == 'pending';
+
+      allow read: if signedIn()
+        && (
+          resource.data.uid == request.auth.uid
+          || isAdmin()
+        );
+
+      // Admin can approve or reject, but cannot change payment status.
+      allow update: if isAdmin()
+        && resource.data.status == 'pending'
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.paymentStatus == resource.data.paymentStatus
+        && request.resource.data.diff(resource.data)
+          .affectedKeys()
+          .hasOnly([
+            'status',
+            'approved',
+            'approvedBy',
+            'approvedAt',
+            'rejectionReason',
+            'rejectedBy',
+            'rejectedAt',
+            'updatedAt'
+          ])
+        && request.resource.data.updatedAt == request.time
+        && (
+          (
+            request.resource.data.status == 'approved'
+            && resource.data.paymentStatus == 'successful'
+            && request.resource.data.approved == true
+            && request.resource.data.approvedBy == request.auth.uid
+            && request.resource.data.approvedAt == request.time
+          )
+          ||
+          (
+            request.resource.data.status == 'rejected'
+            && request.resource.data.approved == false
+            && request.resource.data.rejectedBy == request.auth.uid
+            && request.resource.data.rejectedAt == request.time
+            && request.resource.data.rejectionReason is string
+            && request.resource.data.rejectionReason.size() > 0
+          )
+        );
+
+      allow delete: if isAdmin();
+    }
+
+
+    /* =====================================
+       PROFESSIONAL CREATOR ACCOUNTS
+    ===================================== */
+
+    match /creatorAccounts/{accountId} {
+
+      allow create: if signedIn()
+        && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.approvalStatus == 'pending'
+        && request.resource.data.paymentStatus == 'unpaid'
+        && request.resource.data.subscriptionStatus == 'inactive'
+        && request.resource.data.isPublic == false;
+
+      allow read: if signedIn()
+        && (
+          resource.data.ownerId == request.auth.uid
+          || isAdmin()
+        );
+
+      allow update: if isAdmin()
+        && request.resource.data.ownerId == resource.data.ownerId
+        && request.resource.data.diff(resource.data)
+          .affectedKeys()
+          .hasOnly([
+            'approvalStatus',
+            'paymentStatus',
+            'subscriptionStatus',
+            'isPublic',
+            'updatedAt'
+          ])
+        && request.resource.data.updatedAt == request.time
+        && (
+          (
+            request.resource.data.approvalStatus == 'approved'
+            && request.resource.data.paymentStatus == 'successful'
+            && request.resource.data.subscriptionStatus == 'active'
+            && request.resource.data.isPublic == true
+          )
+          ||
+          (
+            request.resource.data.approvalStatus == 'rejected'
+            && request.resource.data.isPublic == false
+          )
+        );
+
+      allow delete: if isAdmin();
+    }
+
+
+    /* =====================================
+       PAYMENTS
+    ===================================== */
+
+    match /payments/{paymentId} {
+
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.amount is number
+        && request.resource.data.currency == 'ETB'
+        && request.resource.data.method in ['Telebirr', 'CBE']
+        && request.resource.data.transactionId is string
+        && request.resource.data.plan in ['Creator', 'Premium'];
+
+      allow read: if signedIn()
+        && (
+          resource.data.uid == request.auth.uid
+          || isAdmin()
+        );
+
+      // Payment decisions are handled by the trusted payment backend.
+      allow update, delete: if isAdmin();
+    }
+
+
+    /* =====================================
+       SUBSCRIPTIONS
+    ===================================== */
+
+    match /subscriptions/{subscriptionId} {
+
+      allow read: if signedIn()
+        && (
+          resource.data.uid == request.auth.uid
+          || isAdmin()
+        );
+
+      allow write: if isAdmin();
+    }
+
+
+    /* =====================================
+       PUBLIC CREATOR PROFILES
+    ===================================== */
+
+    match /creators/{uid} {
+
+      allow read: if (
+        resource.data.verified == true
+        && resource.data.subscriptionStatus == 'active'
+      ) || isOwner(uid) || isAdmin();
+
+      allow write: if isAdmin();
+    }
+
+
+    /* =====================================
+       DENY UNAUTHORIZED ACCESS
+    ===================================== */
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+  }
+}

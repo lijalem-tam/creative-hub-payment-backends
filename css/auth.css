@@ -1,0 +1,613 @@
+
+/* =====================================================
+   ETHIOPIAN CREATIVE HUB
+   AUTHENTICATION, ACCOUNT & PAYMENT DESIGN
+   Modern Mixed Green + Purple Theme
+===================================================== */
+
+/* ================= ROOT FALLBACKS ================= */
+
+:root {
+  --auth-primary: var(--primary, #16834a);
+  --auth-primary-dark: #11683a;
+  --auth-purple: #8054d8;
+  --auth-text: var(--text, #17251d);
+  --auth-muted: var(--muted, #718078);
+  --auth-surface: var(--surface, #ffffff);
+  --auth-surface-2: var(--surface-2, #f5f8f6);
+  --auth-border: var(--border, #e2e9e4);
+  --auth-background: var(--background, #f5f8f6);
+  --auth-shadow: 0 18px 50px rgba(20, 40, 28, .09);
+  --auth-radius: 18px;
+}
+
+/* ================= GLOBAL AUTH LAYOUT ================= */
+
+.auth-layout {
+  min-height: 100vh;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  background:
+    radial-gradient(circle at 10% 15%, rgba(22, 131, 74, .12), transparent 32%),
+    radial-gradient(circle at 90% 85%, rgba(128, 84, 216, .12), transparent 32%),
+    var(--auth-background);
+}
+
+.auth-wrapper {
+  width: 100%;
+  max-width: 470px;
+  margin: 0 auto;
+}
+
+/* ================= AUTH CARD ================= */
+
+.auth-card {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 42px;
+  background: var(--auth-surface);
+  border: 1px solid var(--auth-border);
+  border-radius: 24px;
+  box-shadow: var(--auth-shadow);
+  transition: box-shadow .3s ease, transform .3s ease;
+}
+
+.auth-card:hover {
+  box-shadow: 0 22px 60px rgba(20, 40, 28, .12);
+}
+
+.auth-logo {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.auth-logo .brand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.auth-logo img {
+  max-width: 150px;
+  height: auto;
+  object-fit: contain;
+}
+
+.auth-card h1 {
+  color: var(--auth-text);
+  font-size: clamp(25px, 4vw, 32px);
+  font-weight: 800;
+  line-height: 1.25;
+  margin: 0 0 10px;
+  letter-spacing: -.7px;
+}
+
+.auth-description {
+  color: var(--auth-muted);
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0 0 26px;
+}
+
+/* ================= FORM LABELS ================= */
+
+.auth-card label,
+.account-form label {
+  display: block;
+  color: var(--auth-text);
+  font-size: 13px;
+  font-weight: 700;
+  margin: 17px 0 8px;
+}
+
+.auth-card label span,
+.account-form label span {
+  color: #dc4444;
+}
+
+/* ================= INPUTS ================= */
+
+.auth-card input,
+.auth-card select,
+.auth-card textarea,
+.account-form input,
+.account-form select,
+.account-form textarea {
+  width: 100%;
+  min-height: 48px;
+  box-sizing: border-box;
+  padding: 13px 15px;
+  background: #ffffff;
+  color: #17251d;
+  border: 1px solid #dce5de;
+  border-radius: 11px;
+  font-family: inherit;
+  font-size: 14px;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.auth-card input::placeholder,
+.auth-card textarea::placeholder,
+.account-form input::placeholder,
+.account-form textarea::placeholder {
+  color: #9aa59e;
+  opacity: 1;
+}
+
+.auth-card input:focus,
+.auth-card select:focus,
+.auth-card textarea:focus,
+.account-form input:focus,
+.account-form select:focus,
+.account-form textarea:focus {
+  outline: none;
+  border-color: var(--auth-primary);
+  box-shadow: 0 0 0 4px rgba(22, 131, 74, .10);
+}
+
+.auth-card textarea,
+.account-form textarea {
+  min-height: 115px;
+  resize: vertical;
+}
+
+.auth-card select,
+.account-form select {
+  cursor: pointer;
+}
+
+.auth-card select option,
+.account-form select option {
+  background: #ffffff;
+  color: #17251d;
+}
+
+/* ================= CHECKBOXES ================= */
+
+.auth-card input[type="checkbox"],
+.account-form input[type="checkbox"] {
+  width: 16px;
+  min-height: 16px;
+  accent-color: var(--auth-primary);
+  cursor: pointer;
+  box-shadow: none;
+}
+
+.auth-card input[type="checkbox"]:focus,
+.account-form input[type="checkbox"]:focus {
+  box-shadow: none;
+}
+
+/* ================= BUTTONS ================= */
+
+.auth-card .btn,
+.account-form .btn {
+  width: 100%;
+  min-height: 50px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 20px;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(110deg, #16834a, #23a66a);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+}
+
+.auth-card .btn:hover,
+.account-form .btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(22, 131, 74, .22);
+  filter: brightness(1.04);
+}
+
+.auth-card .btn:active,
+.account-form .btn:active {
+  transform: translateY(0);
+}
+
+.auth-card .btn:disabled,
+.account-form .btn:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ================= AUTH FOOTER ================= */
+
+.auth-footer {
+  margin-top: 25px;
+  text-align: center;
+  color: var(--auth-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.auth-footer a {
+  color: var(--auth-primary);
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.auth-footer a:hover {
+  color: var(--auth-purple);
+  text-decoration: underline;
+}
+
+/* ================= AUTH OPTIONS ================= */
+
+.auth-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 17px;
+  font-size: 12px;
+}
+
+.auth-options a {
+  color: var(--auth-primary);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.auth-options a:hover {
+  color: var(--auth-purple);
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 24px 0;
+  color: var(--auth-muted);
+  font-size: 12px;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: var(--auth-border);
+}
+
+/* ================= ACCOUNT FORM ================= */
+
+.account-form {
+  width: 100%;
+  max-width: 780px;
+  box-sizing: border-box;
+  margin: 35px auto;
+  padding: 36px;
+  background: var(--auth-surface);
+  border: 1px solid var(--auth-border);
+  border-radius: 22px;
+  box-shadow: var(--auth-shadow);
+}
+
+.account-form h1,
+.account-form h2,
+.account-form h3 {
+  color: var(--auth-text);
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.account-form p {
+  color: var(--auth-muted);
+  line-height: 1.7;
+}
+
+/* ================= FORM GRID ================= */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 20px;
+}
+
+.form-group {
+  min-width: 0;
+}
+
+.form-group.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-group label {
+  margin-top: 10px;
+}
+
+/* ================= FILE UPLOAD ================= */
+
+.file-upload {
+  position: relative;
+  padding: 30px 20px;
+  text-align: center;
+  background: linear-gradient(
+    135deg,
+    rgba(22, 131, 74, .06),
+    rgba(128, 84, 216, .06)
+  );
+  border: 2px dashed rgba(22, 131, 74, .45);
+  border-radius: 15px;
+  transition: border-color .2s ease, background .2s ease;
+}
+
+.file-upload:hover {
+  border-color: var(--auth-purple);
+  background: rgba(128, 84, 216, .06);
+}
+
+.file-upload input {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.file-upload p {
+  margin: 8px 0;
+  color: var(--auth-muted);
+  font-size: 13px;
+}
+
+/* ================= PAYMENT FORM ================= */
+
+#payment-form {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+#payment-form input,
+#payment-form select,
+#payment-form textarea {
+  width: 100%;
+  min-height: 49px;
+  box-sizing: border-box;
+  display: block;
+  margin: 8px 0 19px;
+  padding: 13px 15px;
+  background: #ffffff !important;
+  color: #17251d !important;
+  border: 1px solid #d7e0d9;
+  border-radius: 11px;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+#payment-form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+#payment-form input::placeholder,
+#payment-form textarea::placeholder {
+  color: #929b95 !important;
+  opacity: 1;
+}
+
+#payment-form select option {
+  background: #ffffff;
+  color: #17251d;
+}
+
+#payment-form input:focus,
+#payment-form select:focus,
+#payment-form textarea:focus {
+  border-color: #16834a;
+  box-shadow: 0 0 0 4px rgba(22, 131, 74, .12);
+}
+
+#payment-form label {
+  display: block;
+  margin: 14px 0 7px;
+  color: var(--auth-text, #17251d);
+  font-size: 13px;
+  font-weight: 750;
+}
+
+#payment-form button,
+#submit-payment {
+  width: 100%;
+  min-height: 50px;
+  box-sizing: border-box;
+  padding: 13px 18px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(110deg, #16834a, #23a66a);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+#payment-form button:hover,
+#submit-payment:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 22px rgba(22, 131, 74, .2);
+}
+
+#submit-payment:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+#payment-message {
+  margin-top: 15px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.6;
+}
+
+/* ================= PAYMENT INFORMATION ================= */
+
+.payment-info {
+  padding: 20px;
+  margin: 20px 0;
+  background: linear-gradient(
+    135deg,
+    rgba(22, 131, 74, .07),
+    rgba(128, 84, 216, .07)
+  );
+  border: 1px solid var(--auth-border);
+  border-radius: 14px;
+}
+
+.payment-info h3 {
+  margin: 0 0 12px;
+  color: var(--auth-text);
+  font-size: 16px;
+}
+
+.payment-info p {
+  margin: 7px 0;
+  color: var(--auth-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.payment-info strong {
+  color: var(--auth-text);
+}
+
+/* ================= STATUS MESSAGES ================= */
+
+.success-message {
+  padding: 13px 15px;
+  color: #126b3c;
+  background: #e9f8ef;
+  border: 1px solid #b9e8c9;
+  border-radius: 10px;
+}
+
+.error-message {
+  padding: 13px 15px;
+  color: #b42318;
+  background: #fff0ef;
+  border: 1px solid #f3c4c0;
+  border-radius: 10px;
+}
+
+.warning-message {
+  padding: 13px 15px;
+  color: #885b0a;
+  background: #fff8e7;
+  border: 1px solid #f1dfa8;
+  border-radius: 10px;
+}
+
+/* ================= SMALL SCREEN ================= */
+
+@media (max-width: 768px) {
+  .auth-layout {
+    padding: 30px 16px;
+  }
+
+  .account-form {
+    padding: 27px 22px;
+  }
+}
+
+@media (max-width: 600px) {
+  .auth-layout {
+    align-items: flex-start;
+    padding: 25px 14px;
+  }
+
+  .auth-wrapper {
+    max-width: 100%;
+  }
+
+  .auth-card {
+    padding: 28px 20px;
+    border-radius: 18px;
+  }
+
+  .auth-card h1 {
+    font-size: 25px;
+  }
+
+  .auth-description {
+    font-size: 13px;
+  }
+
+  .account-form {
+    margin: 18px auto;
+    padding: 23px 17px;
+    border-radius: 17px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .form-group.full-width {
+    grid-column: auto;
+  }
+
+  .auth-options {
+    align-items: flex-start;
+  }
+
+  #payment-form input,
+  #payment-form select,
+  #payment-form textarea {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 360px) {
+  .auth-card {
+    padding: 23px 15px;
+  }
+
+  .auth-card h1 {
+    font-size: 22px;
+  }
+
+  .account-form {
+    padding: 19px 13px;
+  }
+}
+
+/* ================= ACCESSIBILITY ================= */
+
+.auth-card a:focus-visible,
+.auth-card button:focus-visible,
+.account-form button:focus-visible,
+#payment-form button:focus-visible {
+  outline: 3px solid rgba(128, 84, 216, .35);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-card,
+  .auth-card *,
+  .account-form *,
+  #payment-form * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

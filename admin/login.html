@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Login | Ethiopian Creative Hub</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/auth.css">
+
+    <style>
+        .admin-login-label {
+            display: inline-block;
+            margin-bottom: 12px;
+            padding: 7px 12px;
+            border-radius: 20px;
+            background: rgba(22, 131, 74, .12);
+            color: #16834a;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .admin-login-card {
+            width: min(100%, 460px);
+        }
+
+        .admin-login-card button {
+            width: 100%;
+        }
+
+        .admin-login-note {
+            margin-top: 18px;
+            text-align: center;
+            font-size: 13px;
+            color: #777;
+        }
+
+        .form-message {
+            min-height: 22px;
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="auth-layout">
+
+    <a href="../index.html" class="brand">
+        <span class="brand-mark">EC</span>
+        <span>Ethiopian Creative Hub</span>
+    </a>
+
+    <form id="admin-login-form" class="auth-card admin-login-card">
+
+        <span class="admin-login-label">SECURE ADMINISTRATION</span>
+
+        <h1>Admin Login</h1>
+
+        <p class="auth-description">
+            Sign in to manage Ethiopian Creative Hub.
+        </p>
+
+        <label for="admin-email">Admin Email</label>
+
+        <input
+            type="email"
+            id="admin-email"
+            name="email"
+            placeholder="Enter admin email"
+            autocomplete="username"
+            required
+        >
+
+        <label for="admin-password">Password</label>
+
+        <input
+            type="password"
+            id="admin-password"
+            name="password"
+            placeholder="Enter admin password"
+            autocomplete="current-password"
+            required
+        >
+
+        <button
+            type="submit"
+            class="btn btn-primary full"
+            id="admin-login-button"
+        >
+            Sign In as Admin
+        </button>
+
+        <p
+            id="admin-form-message"
+            class="form-message"
+            role="status"
+            aria-live="polite"
+        ></p>
+
+        <p class="admin-login-note">
+            Authorized administrators only.
+        </p>
+
+        <a href="../index.html" class="back-home">
+            ← Back to homepage
+        </a>
+
+    </form>
+
+    <footer class="auth-footer">
+        © 2026 Ethiopian Creative Hub
+    </footer>
+
+</main>
+
+<script type="module" src="./login.js"></script>
+
+</body>
+</html>

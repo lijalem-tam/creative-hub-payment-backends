@@ -1,0 +1,1564 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="description"
+    content="Choose your Ethiopian Creative Hub creator subscription plan.">
+
+  <title>Pricing & Payment | Ethiopian Creative Hub</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/auth.css">
+
+  <style>
+    
+[hidden] {
+  display: none !important;
+}
+
+:root {
+  --price-bg: #fffaf4;
+  --price-white: #ffffff;
+  --price-coral: #ed705c;
+  --price-coral-dark: #d95745;
+  --price-yellow: #f5c967;
+  --price-navy: #29263d;
+  --price-text: #39364b;
+  --price-muted: #777489;
+  --price-border: #eee5dc;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--price-bg);
+  color: var(--price-text);
+}
+
+.pricing-page {
+  min-height: 80vh;
+  padding: 75px 20px 100px;
+  background:
+    radial-gradient(circle at 8% 8%, rgba(237,112,92,.10), transparent 30%),
+    radial-gradient(circle at 92% 25%, rgba(245,201,103,.16), transparent 30%),
+    var(--price-bg);
+}
+
+.pricing-heading {
+  max-width: 720px;
+  margin: 0 auto 48px;
+  text-align: center;
+  animation: pricingFadeUp .8s ease both;
+}
+
+.eyebrow {
+  display: inline-block;
+  padding: 8px 15px;
+  border-radius: 30px;
+  background: #fff0e9;
+  color: var(--price-coral-dark);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.pricing-heading h1 {
+  margin: 20px 0 13px;
+  color: var(--price-navy);
+  font-size: clamp(32px, 5vw, 49px);
+  line-height: 1.15;
+  font-weight: 850;
+  letter-spacing: -1.5px;
+}
+
+.pricing-heading p {
+  max-width: 560px;
+  margin: 0 auto;
+  color: var(--price-muted);
+  line-height: 1.8;
+}
+
+#application-access-message {
+  margin-top: 20px;
+}
+
+.pricing-grid {
+  max-width: 940px;
+  margin: 40px auto 60px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.pricing-card {
+  position: relative;
+  padding: 35px;
+  border: 1px solid var(--price-border);
+  border-radius: 25px;
+  background: var(--price-white);
+  box-shadow: 0 12px 35px rgba(41,38,61,.06);
+  transition: transform .35s ease, box-shadow .35s ease;
+  animation: pricingFadeUp .8s ease both;
+}
+
+.pricing-card:nth-child(2) {
+  animation-delay: .15s;
+}
+
+.pricing-card:hover {
+  transform: translateY(-9px);
+  box-shadow: 0 22px 48px rgba(41,38,61,.12);
+}
+
+.pricing-card.featured-plan {
+  border: 2px solid var(--price-coral);
+  background: linear-gradient(145deg, #ffffff, #fff6f1);
+}
+
+.plan-label {
+  display: inline-block;
+  padding: 8px 13px;
+  border-radius: 30px;
+  background: #fff0e9;
+  color: var(--price-coral-dark);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.pricing-card h2 {
+  margin: 22px 0 8px;
+  color: var(--price-navy);
+  font-size: 28px;
+}
+
+.plan-price {
+  margin: 15px 0;
+  color: var(--price-coral-dark);
+  font-size: 39px;
+  font-weight: 850;
+  letter-spacing: -1px;
+}
+
+.plan-price small {
+  color: var(--price-muted);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.plan-description {
+  min-height: 48px;
+  color: var(--price-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.plan-features {
+  list-style: none;
+  padding: 0;
+  margin: 25px 0;
+}
+
+.plan-features li {
+  position: relative;
+  padding: 10px 0 10px 29px;
+  color: var(--price-text);
+  font-size: 14px;
+}
+
+.plan-features li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--price-coral);
+  font-weight: 900;
+}
+
+.plan-button,
+.payment-submit {
+  width: 100%;
+  min-height: 51px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(110deg, var(--price-coral), var(--price-coral-dark));
+  color: white;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.plan-button:hover:not(:disabled),
+.payment-submit:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 20px rgba(217,87,69,.22);
+}
+
+.plan-button.secondary {
+  background: linear-gradient(110deg, #34304d, #51496e);
+}
+
+.plan-button:disabled,
+.payment-submit:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.payment-instructions,
+.payment-form-card {
+  border: 1px solid var(--price-border);
+  border-radius: 22px;
+  background: var(--price-white);
+  box-shadow: 0 12px 35px rgba(41,38,61,.06);
+}
+
+.payment-instructions {
+  max-width: 940px;
+  margin: 0 auto 40px;
+  padding: 32px;
+  animation: pricingFadeUp .8s ease .2s both;
+}
+
+.payment-instructions h2,
+.payment-section-header h2 {
+  color: var(--price-navy);
+  font-size: 25px;
+}
+
+.payment-intro,
+.payment-section-header p {
+  color: var(--price-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.payment-method-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.payment-method-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 20px;
+  border: 1px solid var(--price-border);
+  border-radius: 16px;
+  background: #fffcf8;
+  transition: transform .25s ease, border-color .25s ease;
+}
+
+.payment-method-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--price-yellow);
+}
+
+.payment-method-icon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  font-size: 22px;
+  font-weight: 850;
+}
+
+.telebirr-icon {
+  color: #0875cb;
+  background: #e5f3ff;
+}
+
+.cbe-icon {
+  color: #34304d;
+  background: #f0edf8;
+}
+
+.payment-method-card strong {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--price-navy);
+  font-size: 14px;
+}
+
+.payment-method-card p {
+  margin: 0;
+  color: var(--price-coral-dark);
+  font-size: 15px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.payment-note {
+  display: block;
+  margin-top: 22px;
+  padding: 15px;
+  border-radius: 12px;
+  background: #fff5df;
+  color: #68583c;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.payment-section {
+  max-width: 680px;
+  margin: 55px auto 0;
+  scroll-margin-top: 30px;
+}
+
+.payment-section-header {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.payment-form-card {
+  padding: 34px;
+  animation: pricingFadeUp .7s ease both;
+}
+
+.payment-form-card label {
+  display: block;
+  margin: 18px 0 8px;
+  color: var(--price-navy);
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.payment-form-card input,
+.payment-form-card select {
+  width: 100%;
+  min-height: 49px;
+  box-sizing: border-box;
+  padding: 13px 15px;
+  border: 1px solid var(--price-border);
+  border-radius: 11px;
+  background: white !important;
+  color: var(--price-navy) !important;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.payment-form-card input:focus,
+.payment-form-card select:focus {
+  border-color: var(--price-coral);
+  box-shadow: 0 0 0 4px rgba(237,112,92,.12);
+}
+
+.payment-form-card input[readonly] {
+  background: #fff6f1 !important;
+  color: var(--price-coral-dark) !important;
+  font-weight: 750;
+}
+
+.receipt-help {
+  display: block;
+  margin-top: 8px;
+  color: var(--price-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.payment-submit {
+  margin-top: 25px;
+}
+
+.form-message {
+  display: none;
+  margin-top: 17px;
+  padding: 13px 15px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.7;
+}
+
+.form-message.success,
+.form-message.error {
+  display: block;
+}
+
+.form-message.success {
+  color: #126b3c;
+  background: #e9f8ef;
+  border: 1px solid #b9e8c9;
+}
+
+.form-message.error {
+  color: #b42318;
+  background: #fff0ef;
+  border: 1px solid #f3c4c0;
+}
+
+.pricing-footer {
+  padding: 30px 20px;
+  text-align: center;
+  background: var(--price-navy);
+  color: rgba(255,255,255,.8);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.pricing-footer strong {
+  color: var(--price-yellow);
+}
+
+@keyframes pricingFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 700px) {
+  .pricing-page {
+    padding: 50px 15px 70px;
+  }
+
+  .pricing-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .pricing-card {
+    padding: 27px 23px;
+  }
+
+  .payment-instructions {
+    padding: 25px 19px;
+  }
+
+  .payment-method-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .payment-form-card {
+    padding: 25px 19px;
+  }
+}
+
+@media (max-width: 380px) {
+  .pricing-card {
+    padding: 23px 17px;
+  }
+
+  .plan-price {
+    font-size: 32px;
+  }
+
+  .payment-form-card {
+    padding: 21px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* =====================================
+   PRICING PAGE MOBILE RESPONSIVENESS
+===================================== */
+
+.pricing-page,
+.pricing-page * {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+@media screen and (max-width: 768px) {
+
+  .site-header {
+    width: 100%;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .site-header .brand {
+    font-size: 17px;
+    text-align: center;
+    max-width: 100%;
+  }
+
+  .main-nav {
+    width: 100%;
+    max-width: 100%;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 20px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 8px 2px 12px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+
+  .main-nav a {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    font-size: 13px;
+  }
+
+  .pricing-page {
+    width: 100%;
+    padding: 42px 16px 65px;
+  }
+
+  .pricing-heading {
+    margin-bottom: 30px;
+  }
+
+  .pricing-heading h1 {
+    font-size: clamp(29px, 8vw, 39px);
+    letter-spacing: -1px;
+  }
+
+  .pricing-heading p {
+    font-size: 14px;
+  }
+
+  .pricing-grid {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    margin: 30px auto 40px;
+  }
+
+  .pricing-card {
+    width: 100%;
+    min-width: 0;
+    padding: 26px 22px;
+  }
+
+  .plan-price {
+    font-size: 35px;
+  }
+
+  .payment-instructions {
+    width: 100%;
+    min-width: 0;
+    padding: 24px 18px;
+  }
+
+  .payment-method-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .payment-method-card {
+    width: 100%;
+    min-width: 0;
+    padding: 16px;
+  }
+
+  .payment-method-card > div:last-child {
+    min-width: 0;
+  }
+
+  .payment-section {
+    width: 100%;
+    margin-top: 40px;
+  }
+
+  .payment-form-card {
+    width: 100%;
+    min-width: 0;
+    padding: 24px 18px;
+  }
+
+  .payment-form-card input,
+  .payment-form-card select {
+    width: 100%;
+    min-width: 0;
+    font-size: 16px;
+  }
+
+  .payment-submit,
+  .plan-button {
+    min-height: 50px;
+    width: 100%;
+  }
+
+  .pricing-footer {
+    width: 100%;
+    padding: 25px 16px;
+  }
+}
+
+@media screen and (max-width: 400px) {
+
+  .pricing-page {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .pricing-card {
+    padding: 23px 17px;
+  }
+
+  .pricing-heading h1 {
+    font-size: 29px;
+  }
+
+  .payment-instructions,
+  .payment-form-card {
+    padding: 20px 15px;
+  }
+
+  .payment-method-card {
+    gap: 11px;
+  }
+
+  .plan-price {
+    font-size: 31px;
+  }
+}
+
+  </style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <a href="index.html" class="brand">
+    <span class="brand-mark">E</span>
+    Ethiopian Creative Hub
+  </a>
+
+  <nav class="main-nav">
+    <a href="index.html">Home</a>
+    <a href="explore.html">Explore Creators</a>
+    <a href="pricing.html" class="active">Pricing</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="login.html">Login</a>
+  </nav>
+</header>
+
+
+<main class="pricing-page">
+
+  <section class="pricing-heading">
+    <span class="eyebrow">SIMPLE SUBSCRIPTION PLANS</span>
+
+    <h1>Choose Your Creator Plan</h1>
+
+    <p>
+      Grow your creative career, showcase your work
+      and build your professional presence.
+    </p>
+
+    <p
+      id="application-access-message"
+      class="form-message"
+      role="status"
+      aria-live="polite">
+      Verifying your creator application...
+    </p>
+  </section>
+
+
+  <section class="pricing-grid">
+
+    <article class="pricing-card featured-plan">
+      <span class="plan-label">CREATOR PLAN</span>
+
+      <h2>Creator</h2>
+
+      <div class="plan-price">
+        99 ETB <small>/ month</small>
+      </div>
+
+      <p class="plan-description">
+        Build your professional presence and showcase your work.
+      </p>
+
+      <ul class="plan-features">
+        <li>Creator profile</li>
+        <li>Portfolio projects</li>
+        <li>Public discovery after approval</li>
+      </ul>
+
+      <button
+        class="plan-button choose-plan"
+        data-plan="creator"
+        type="button"
+        disabled>
+        Choose Creator
+      </button>
+    </article>
+
+
+    <article class="pricing-card">
+      <span class="plan-label">PREMIUM PLAN</span>
+
+      <h2>Premium</h2>
+
+      <div class="plan-price">
+        299 ETB <small>/ month</small>
+      </div>
+
+      <p class="plan-description">
+        For creators who want additional professional visibility.
+      </p>
+
+      <ul class="plan-features">
+        <li>All Creator features</li>
+        <li>Premium profile label</li>
+        <li>Priority review request</li>
+      </ul>
+
+      <button
+        class="plan-button secondary choose-plan"
+        data-plan="premium"
+        type="button"
+        disabled>
+        Choose Premium
+      </button>
+    </article>
+
+  </section>
+
+
+  <section class="payment-instructions">
+
+    <h2>Payment Instructions</h2>
+
+    <p class="payment-intro">
+      Select a plan, send the exact amount using one of the
+      payment methods below, then submit your transaction details.
+    </p>
+
+    <div class="payment-method-grid">
+
+      <div class="payment-method-card">
+        <div class="payment-method-icon telebirr-icon">T</div>
+
+        <div>
+          <strong>Telebirr</strong>
+          <p>0918482803</p>
+        </div>
+      </div>
+
+      <div class="payment-method-card">
+        <div class="payment-method-icon cbe-icon">C</div>
+
+        <div>
+          <strong>Commercial Bank of Ethiopia</strong>
+          <p>1000475632919</p>
+        </div>
+      </div>
+
+    </div>
+
+    <small class="payment-note">
+      After making your payment, enter your transaction ID,
+      sender phone number and upload your receipt below.
+      Your payment will remain pending until an administrator
+      verifies it.
+    </small>
+
+  </section>
+
+
+  <section
+    class="payment-section"
+    id="payment-section"
+    hidden>
+
+    <div class="payment-section-header">
+      <span class="eyebrow">SECURE PAYMENT SUBMISSION</span>
+
+      <h2>Submit Payment Details</h2>
+
+      <p>
+        Complete the form below after sending your payment.
+      </p>
+    </div>
+
+
+    <form
+      id="payment-form"
+      class="payment-form-card"
+      enctype="multipart/form-data">
+
+      <label for="selected-plan-name">Selected Plan</label>
+
+      <input
+        id="selected-plan-name"
+        type="text"
+        readonly
+        placeholder="No plan selected">
+
+
+      <label for="selected-plan-price">Plan Price</label>
+
+      <input
+        id="selected-plan-price"
+        type="text"
+        readonly
+        placeholder="No plan selected">
+
+
+      <label for="payment-method">Payment Method</label>
+
+      <select id="payment-method" required>
+        <option value="">Select payment method</option>
+        <option value="Telebirr">Telebirr</option>
+        <option value="CBE">Commercial Bank of Ethiopia (CBE)</option>
+      </select>
+
+
+      <label for="transaction-id">Transaction ID</label>
+
+      <input
+        id="transaction-id"
+        type="text"
+        maxlength="50"
+        placeholder="Enter your transaction ID"
+        autocomplete="off"
+        required>
+
+
+      <label for="payment-phone">Sender Phone Number</label>
+
+      <input
+        id="payment-phone"
+        type="tel"
+        maxlength="20"
+        placeholder="Example: 0912345678"
+        autocomplete="tel"
+        required>
+
+
+      <label for="payment-receipt">Payment Receipt</label>
+
+      <input
+        id="payment-receipt"
+        type="file"
+        accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+        required>
+
+      <small class="receipt-help">
+        Upload your Telebirr or CBE payment receipt.
+        Accepted formats: JPG, PNG and WEBP only.
+        Maximum file size: 5 MB.
+      </small>
+
+
+      <button
+        id="submit-payment"
+        class="payment-submit"
+        type="submit">
+        Submit Payment for Verification
+      </button>
+
+
+      <div
+        id="payment-message"
+        class="form-message"
+        role="status"
+        aria-live="polite">
+      </div>
+
+    </form>
+
+  </section>
+
+</main>
+
+
+<footer class="pricing-footer">
+  Â© 2026 Ethiopian Creative Hub<br>
+  Developed by <strong>Lijalem Tamire</strong>
+</footer>
+
+
+<script type="module">
+
+"use strict";
+
+
+/* =====================================
+   FIREBASE IMPORTS
+===================================== */
+
+import { auth, db } from "./js/firebase-config.js";
+
+import {
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+import {
+  doc,
+  getDoc
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+
+/* =====================================
+   BACKEND CONFIGURATION
+===================================== */
+
+const PAYMENT_API_URL =
+  "http://localhost:5000/api/payments/submit";
+
+const MAX_RECEIPT_SIZE =
+  5 * 1024 * 1024;
+
+const ALLOWED_RECEIPT_TYPES = [
+  "image/jpeg",
+  "image/png",
+  "image/webp"
+];
+
+
+/* =====================================
+   PLAN CONFIGURATION
+===================================== */
+
+const plans = {
+  creator: {
+    name: "Creator",
+    amount: 99
+  },
+
+  premium: {
+    name: "Premium",
+    amount: 299
+  }
+};
+
+
+/* =====================================
+   APPLICATION ID
+===================================== */
+
+const applicationId =
+  new URLSearchParams(window.location.search)
+    .get("applicationId");
+
+
+/* =====================================
+   DOM ELEMENTS
+===================================== */
+
+const paymentSection =
+  document.getElementById("payment-section");
+
+const paymentForm =
+  document.getElementById("payment-form");
+
+const paymentMessage =
+  document.getElementById("payment-message");
+
+const accessMessage =
+  document.getElementById("application-access-message");
+
+const submitButton =
+  document.getElementById("submit-payment");
+
+const planNameInput =
+  document.getElementById("selected-plan-name");
+
+const planPriceInput =
+  document.getElementById("selected-plan-price");
+
+const receiptInput =
+  document.getElementById("payment-receipt");
+
+const planButtons =
+  document.querySelectorAll(".choose-plan");
+
+
+/* =====================================
+   APPLICATION STATE
+===================================== */
+
+let signedInUser = null;
+
+let selectedPlan = null;
+
+let applicationVerified = false;
+
+let isSubmitting = false;
+
+
+/* =====================================
+   MESSAGE HELPERS
+===================================== */
+
+function showMessage(element, message, type = "error") {
+
+  element.textContent = message;
+
+  element.className = "form-message " + type;
+
+}
+
+function clearMessage(element) {
+
+  element.textContent = "";
+
+  element.className = "form-message";
+
+}
+
+
+/* =====================================
+   AUTH STATE
+===================================== */
+
+function waitForAuth() {
+
+  return new Promise((resolve, reject) => {
+
+    const unsubscribe = onAuthStateChanged(
+      auth,
+
+      (user) => {
+        unsubscribe();
+        resolve(user);
+      },
+
+      (error) => {
+        unsubscribe();
+        reject(error);
+      }
+    );
+
+  });
+
+}
+
+
+/* =====================================
+   VERIFY APPLICATION
+===================================== */
+
+async function initializePaymentPage() {
+
+  try {
+
+    signedInUser = await waitForAuth();
+
+
+    if (!signedInUser) {
+
+      location.replace("login.html");
+      return;
+
+    }
+
+
+    if (!applicationId) {
+
+      throw new Error(
+        "Application ID is missing. Please complete your creator profile first."
+      );
+
+    }
+/* TEMPORARY FIREBASE AUTH TEST */
+
+try {
+
+  const firebaseToken = await signedInUser.getIdToken();
+
+  console.log("FIREBASE AUTH TEST:", {
+    status: "SUCCESS",
+    uid: signedInUser.uid,
+    tokenReceived: Boolean(firebaseToken),
+    tokenLength: firebaseToken.length
+  });
+
+} catch (error) {
+
+  console.error("FIREBASE AUTH TEST FAILED:", error);
+
+}
+
+
+    /* VERIFY CREATOR ACCOUNT */
+
+    const userRef = doc(
+      db,
+      "users",
+      signedInUser.uid
+    );
+
+    const userSnapshot = await getDoc(userRef);
+
+    if (!userSnapshot.exists()) {
+
+      throw new Error(
+        "Creator account was not found."
+      );
+
+    }
+
+    if (userSnapshot.data().role !== "creator") {
+
+      throw new Error(
+        "Only Creator accounts can make payments."
+      );
+
+    }
+
+
+    /* VERIFY APPLICATION */
+
+    const applicationRef = doc(
+      db,
+      "applications",
+      applicationId
+    );
+
+    const applicationSnapshot =
+      await getDoc(applicationRef);
+
+    if (!applicationSnapshot.exists()) {
+
+      throw new Error(
+        "Creator application was not found."
+      );
+
+    }
+
+    const applicationData =
+      applicationSnapshot.data();
+
+
+    /* VERIFY APPLICATION OWNER */
+
+    if (applicationData.uid !== signedInUser.uid) {
+
+      throw new Error(
+        "This application does not belong to your account."
+      );
+
+    }
+
+
+    /* VERIFY APPLICATION STATUS */
+
+    if (applicationData.status !== "pending") {
+
+      throw new Error(
+        "Your application is not eligible for payment."
+      );
+
+    }
+
+
+    /* APPLICATION VERIFIED */
+
+    applicationVerified = true;
+
+    planButtons.forEach((button) => {
+      button.disabled = false;
+    });
+
+    showMessage(
+      accessMessage,
+      "Creator application verified. You can now choose your plan.",
+      "success"
+    );
+
+  } catch (error) {
+
+    console.error(
+      "Payment verification error:",
+      error
+    );
+
+    applicationVerified = false;
+
+    planButtons.forEach((button) => {
+      button.disabled = true;
+    });
+
+    showMessage(
+      accessMessage,
+      error.message || "Unable to verify your application.",
+      "error"
+    );
+
+  }
+
+}
+
+
+/* =====================================
+   PLAN SELECTION
+===================================== */
+
+planButtons.forEach((button) => {
+
+  button.addEventListener("click", () => {
+
+    if (!applicationVerified) {
+
+      showMessage(
+        accessMessage,
+        "Your creator application must be verified first.",
+        "error"
+      );
+
+      return;
+
+    }
+
+    const plan = plans[button.dataset.plan];
+
+    if (!plan) {
+
+      showMessage(
+        paymentMessage,
+        "Invalid plan selected.",
+        "error"
+      );
+
+      return;
+
+    }
+
+    selectedPlan = plan;
+
+    planNameInput.value = plan.name;
+
+    planPriceInput.value = plan.amount + " ETB";
+
+    clearMessage(paymentMessage);
+
+    paymentSection.hidden = false;
+
+    paymentSection.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+
+  });
+
+});
+
+
+/* =====================================
+   RECEIPT VALIDATION
+===================================== */
+
+function validateReceipt(file) {
+
+  if (!file) {
+
+    throw new Error(
+      "Please upload your payment receipt."
+    );
+
+  }
+
+  if (!ALLOWED_RECEIPT_TYPES.includes(file.type)) {
+
+    throw new Error(
+      "Only JPG, PNG and WEBP receipts are allowed."
+    );
+
+  }
+
+  if (file.size <= 0) {
+
+    throw new Error(
+      "The selected receipt file is empty."
+    );
+
+  }
+
+  if (file.size > MAX_RECEIPT_SIZE) {
+
+    throw new Error(
+      "Receipt file must not exceed 5 MB."
+    );
+
+  }
+
+}
+
+
+/* =====================================
+   PAYMENT SUBMISSION
+===================================== */
+
+paymentForm.addEventListener("submit", async (event) => {
+
+  event.preventDefault();
+
+  if (isSubmitting) return;
+
+  isSubmitting = true;
+
+  submitButton.disabled = true;
+
+  submitButton.textContent = "Submitting...";
+
+  clearMessage(paymentMessage);
+
+
+  try {
+
+    /* REQUIRE VERIFIED APPLICATION */
+
+    if (!applicationVerified || !applicationId) {
+
+      throw new Error(
+        "Your creator application has not been verified."
+      );
+
+    }
+
+    if (!signedInUser) {
+
+      throw new Error(
+        "Please login before submitting payment."
+      );
+
+    }
+
+    if (!selectedPlan) {
+
+      throw new Error(
+        "Please select a paid plan first."
+      );
+
+    }
+
+
+    /* GET FORM DATA */
+
+    const method =
+      document.getElementById("payment-method").value;
+
+    const transactionId =
+      document.getElementById("transaction-id").value.trim();
+
+    const senderPhone =
+      document.getElementById("payment-phone").value.trim();
+
+    const receiptFile =
+      receiptInput.files[0];
+
+
+    /* VALIDATE REQUIRED FIELDS */
+
+    if (!method || !transactionId || !senderPhone) {
+
+      throw new Error(
+        "Please complete all payment fields."
+      );
+
+    }
+
+    if (!["Telebirr", "CBE"].includes(method)) {
+
+      throw new Error(
+        "Invalid payment method."
+      );
+
+    }
+
+    if (
+      transactionId.length < 4 ||
+      transactionId.length > 50
+    ) {
+
+      throw new Error(
+        "Please enter a valid transaction ID."
+      );
+
+    }
+
+    if (!/^[+0-9\s-]{9,20}$/.test(senderPhone)) {
+
+      throw new Error(
+        "Please enter a valid sender phone number."
+      );
+
+    }
+
+
+    /* VALIDATE RECEIPT */
+
+    validateReceipt(receiptFile);
+
+
+    /* GET FIREBASE TOKEN */
+
+    const idToken = await signedInUser.getIdToken();
+
+    if (!idToken) {
+
+      throw new Error(
+        "Authentication failed. Please login again."
+      );
+
+    }
+
+
+    /* BUILD MULTIPART REQUEST */
+
+    const formData = new FormData();
+
+    formData.append("applicationId", applicationId);
+
+    formData.append(
+      "plan",
+      selectedPlan.name.toLowerCase()
+    );
+
+    formData.append("method", method);
+
+    formData.append("transactionId", transactionId);
+
+    formData.append("senderPhone", senderPhone);
+
+    formData.append("receipt", receiptFile);
+
+
+    /* SEND TO BACKEND */
+
+    const response = await fetch(
+      PAYMENT_API_URL,
+      {
+        method: "POST",
+
+        headers: {
+          Authorization: `Bearer ${idToken}`
+        },
+
+        body: formData
+      }
+    );
+
+
+    /* READ BACKEND RESPONSE */
+
+    let result;
+
+    try {
+
+      result = await response.json();
+
+    } catch {
+
+      throw new Error(
+        "The payment server returned an invalid response."
+      );
+
+    }
+
+
+    if (!response.ok || !result.success) {
+
+      throw new Error(
+        result.message || "Payment submission failed."
+      );
+
+    }
+
+
+    /* PAYMENT SUBMITTED SUCCESSFULLY */
+
+    console.log(
+      "Payment submitted:",
+      result.paymentId
+    );
+
+    paymentForm.reset();
+
+    selectedPlan = null;
+
+    planNameInput.value = "";
+
+    planPriceInput.value = "";
+
+    paymentSection.hidden = true;
+
+    applicationVerified = false;
+
+    planButtons.forEach((button) => {
+      button.disabled = true;
+    });
+
+    showMessage(
+      accessMessage,
+      result.message ||
+        "Payment submitted successfully. Waiting for administrator verification.",
+      "success"
+    );
+
+
+  } catch (error) {
+
+    console.error(
+      "Payment submission error:",
+      error
+    );
+
+    showMessage(
+      paymentMessage,
+      error.message || "Payment submission failed.",
+      "error"
+    );
+
+  } finally {
+
+    isSubmitting = false;
+
+    submitButton.disabled = false;
+
+    submitButton.textContent =
+      "Submit Payment for Verification";
+
+  }
+
+});
+
+
+/* =====================================
+   START PAGE
+===================================== */
+
+initializePaymentPage();
+
+</script>
+
+</body>
+</html>
+

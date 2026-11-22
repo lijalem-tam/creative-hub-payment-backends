@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Login | Ethiopian Creative Hub</title>
+  <meta name="description" content="Login to your Ethiopian Creative Hub creator account.">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body>
+
+  <main class="auth-layout">
+
+    <a href="index.html" class="brand">
+      <span class="brand-mark">E</span>
+      <span>Ethiopian Creative Hub</span>
+    </a>
+
+    <form id="login-form" class="auth-card">
+
+      <span class="eyebrow">WELCOME BACK</span>
+      <h1>Login to your account</h1>
+
+      <p class="auth-description">
+        Continue building your creative career.
+      </p>
+
+      <label for="login-email">Email Address</label>
+      <input
+        id="login-email"
+        type="email"
+        name="email"
+        placeholder="Enter your email"
+        autocomplete="email"
+        required
+      >
+
+      <label for="login-password">Password</label>
+      <input
+        id="login-password"
+        type="password"
+        name="password"
+        placeholder="Enter your password"
+        autocomplete="current-password"
+        required
+      >
+
+      <div class="auth-options">
+        <label class="remember-option">
+          <input type="checkbox" name="rememberMe" checked>
+          <span>Remember me</span>
+        </label>
+
+        <a href="#" id="reset-password">Forgot password?</a>
+      </div>
+
+      <button type="submit" class="btn btn-primary full" id="login-button">
+        Login
+      </button>
+
+      <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+
+      <p class="auth-switch">
+        Don't have an account?
+        <a href="register.html">Create account</a>
+      </p>
+
+      <a href="index.html" class="back-home">← Back to homepage</a>
+
+    </form>
+
+    <footer class="auth-footer">
+      © 2026 Ethiopian Creative Hub
+    </footer>
+
+  </main>
+  <script type="module" src="js/auth.js"></script>
+
+</body>
+</html>

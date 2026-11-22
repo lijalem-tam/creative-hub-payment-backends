@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Subscriptions | Ethiopian Creative Hub</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+
+<body class="admin-body">
+
+<div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar" id="adminSidebar">
+
+        <div class="admin-brand">
+
+            <div class="brand-icon">EC</div>
+
+            <div class="brand-text">
+                <h2>Creative Hub</h2>
+                <span>Administration</span>
+            </div>
+
+        </div>
+
+        <div class="admin-profile">
+
+            <div class="admin-avatar">A</div>
+
+            <div>
+                <h4>Administrator</h4>
+                <span>Super Admin</span>
+            </div>
+
+        </div>
+
+        <nav class="admin-navigation">
+
+            <span class="nav-label">MAIN MENU</span>
+
+            <a href="dashboard.html" class="admin-nav-link">
+                <i data-lucide="layout-dashboard"></i>
+                Dashboard
+            </a>
+
+            <a href="users.html" class="admin-nav-link">
+                <i data-lucide="users"></i>
+                Users
+            </a>
+
+            <a href="approvals.html" class="admin-nav-link">
+                <i data-lucide="badge-check"></i>
+                Approvals
+            </a>
+
+            <span class="nav-label">MANAGEMENT</span>
+
+            <a href="payments.html" class="admin-nav-link">
+                <i data-lucide="wallet"></i>
+                Payments
+            </a>
+
+            <a href="subscriptions.html" class="admin-nav-link active">
+                <i data-lucide="credit-card"></i>
+                Subscriptions
+            </a>
+
+            <span class="nav-label">WEBSITE</span>
+
+            <a href="../index.html" class="admin-nav-link">
+                <i data-lucide="globe"></i>
+                View Website
+            </a>
+
+        </nav>
+
+        <div class="admin-sidebar-bottom">
+
+            <button class="admin-nav-link" id="adminLogout">
+                <i data-lucide="log-out"></i>
+                Logout
+            </button>
+
+            <div class="admin-sidebar-footer">
+                <p>Developed by</p>
+                <strong>Lijalem Tamire</strong>
+                <span>Creative Hub</span>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+    <main class="admin-main">
+
+        <header class="admin-topbar">
+
+            <div class="topbar-left">
+
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i data-lucide="menu"></i>
+                </button>
+
+                <div>
+                    <h1>Subscriptions</h1>
+                    <p>Manage memberships and subscription plans.</p>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <button class="admin-icon-button" id="notificationBtn">
+                    <i data-lucide="bell"></i>
+                </button>
+
+                <div class="topbar-admin">
+
+                    <div class="admin-avatar small">A</div>
+
+                    <div class="topbar-admin-info">
+                        <strong>Administrator</strong>
+                        <span>Admin Account</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <section class="admin-content">
+
+            <!-- STATISTICS -->
+            <div class="admin-stats-grid">
+
+                <div class="admin-stat-card">
+
+                    <div class="admin-stat-top">
+                        <span>Total Subscriptions</span>
+
+                        <div class="stat-icon purple">
+                            <i data-lucide="credit-card"></i>
+                        </div>
+                    </div>
+
+                    <h2 id="totalSubscriptions">0</h2>
+
+                    <p class="stat-description">
+                        All membership records
+                    </p>
+
+                </div>
+
+
+                <div class="admin-stat-card">
+
+                    <div class="admin-stat-top">
+                        <span>Active</span>
+
+                        <div class="stat-icon green">
+                            <i data-lucide="check-circle"></i>
+                        </div>
+                    </div>
+
+                    <h2 id="activeSubscriptions">0</h2>
+
+                    <p class="stat-description">
+                        Currently active memberships
+                    </p>
+
+                </div>
+
+
+                <div class="admin-stat-card">
+
+                    <div class="admin-stat-top">
+                        <span>Expired</span>
+
+                        <div class="stat-icon orange">
+                            <i data-lucide="calendar-x"></i>
+                        </div>
+                    </div>
+
+                    <h2 id="expiredSubscriptions">0</h2>
+
+                    <p class="stat-description">
+                        Expired subscriptions
+                    </p>
+
+                </div>
+
+
+                <div class="admin-stat-card">
+
+                    <div class="admin-stat-top">
+                        <span>Monthly Revenue</span>
+
+                        <div class="stat-icon blue">
+                            <i data-lucide="chart-no-axes-combined"></i>
+                        </div>
+                    </div>
+
+                    <h2 id="monthlyRevenue">0 ETB</h2>
+
+                    <p class="stat-description">
+                        Active paid subscriptions
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- PLAN OVERVIEW -->
+            <div class="admin-section">
+
+                <div class="admin-section-header">
+
+                    <div>
+                        <h2>Subscription Plans</h2>
+                        <p>Overview of available membership plans.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="quick-actions-grid">
+
+                    <div class="quick-action-card">
+
+                        <i data-lucide="user"></i>
+
+                        <h3>Free Plan</h3>
+
+                        <p>
+                            <strong>0 ETB / month</strong>
+                        </p>
+
+                        <p id="freeSubscribers">
+                            0 subscribers
+                        </p>
+
+                    </div>
+
+
+                    <div class="quick-action-card">
+
+                        <i data-lucide="star"></i>
+
+                        <h3>Creator Plan</h3>
+
+                        <p>
+                            <strong>99 ETB / month</strong>
+                        </p>
+
+                        <p id="creatorSubscribers">
+                            0 subscribers
+                        </p>
+
+                    </div>
+
+
+                    <div class="quick-action-card">
+
+                        <i data-lucide="crown"></i>
+
+                        <h3>Premium Plan</h3>
+
+                        <p>
+                            <strong>299 ETB / month</strong>
+                        </p>
+
+                        <p id="premiumSubscribers">
+                            0 subscribers
+                        </p>
+
+                    </div>
+
+
+                    <div class="quick-action-card">
+
+                        <i data-lucide="users"></i>
+
+                        <h3>All Members</h3>
+
+                        <p>
+                            <strong id="allMembers">0</strong>
+                        </p>
+
+                        <p>Total registered subscriptions</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- SUBSCRIPTIONS TABLE -->
+            <div class="admin-section">
+
+                <div class="admin-section-header">
+
+                    <div>
+                        <h2>All Subscriptions</h2>
+                        <p>Manage customer membership records.</p>
+                    </div>
+
+                    <button class="admin-primary-button" id="exportSubscriptions">
+                        <i data-lucide="download"></i>
+                        Export CSV
+                    </button>
+
+                </div>
+
+
+                <!-- FILTERS -->
+                <div class="users-toolbar">
+
+                    <div class="admin-search">
+
+                        <i data-lucide="search"></i>
+
+                        <input
+                            type="text"
+                            id="subscriptionSearch"
+                            placeholder="Search subscriber..."
+                        >
+
+                    </div>
+
+
+                    <select id="planFilter" class="admin-select">
+
+                        <option value="all">All Plans</option>
+                        <option value="Free">Free</option>
+                        <option value="Creator">Creator</option>
+                        <option value="Premium">Premium</option>
+
+                    </select>
+
+
+                    <select id="subscriptionStatusFilter" class="admin-select">
+
+                        <option value="all">All Statuses</option>
+                        <option value="active">Active</option>
+                        <option value="expired">Expired</option>
+                        <option value="cancelled">Cancelled</option>
+                        <option value="pending">Pending</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- TABLE -->
+                <div class="admin-table-container">
+
+                    <table class="admin-table">
+
+                        <thead>
+
+                            <tr>
+                                <th>Subscriber</th>
+                                <th>Plan</th>
+                                <th>Amount</th>
+                                <th>Billing</th>
+                                <th>Start Date</th>
+                                <th>Expiry Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="subscriptionsTableBody"></tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- PAGINATION -->
+                <div class="users-pagination">
+
+                    <span id="subscriptionPaginationInfo"></span>
+
+                    <div class="pagination-buttons">
+
+                        <button class="pagination-btn" id="subscriptionPrev">
+                            <i data-lucide="chevron-left"></i>
+                        </button>
+
+                        <span id="subscriptionPage">1</span>
+
+                        <button class="pagination-btn" id="subscriptionNext">
+                            <i data-lucide="chevron-right"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <footer class="admin-footer">
+
+            <p>
+                © <span id="currentYear"></span>
+                Ethiopian Creative Hub.
+            </p>
+
+            <p>
+                Developed by <strong>Lijalem Tamire</strong>
+            </p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
+<!-- SUBSCRIPTION DETAILS MODAL -->
+<div class="admin-modal-overlay" id="subscriptionModal">
+
+    <div class="admin-modal">
+
+        <div class="admin-modal-header">
+
+            <h2>Subscription Details</h2>
+
+            <button class="modal-close" id="closeSubscriptionModal">
+                <i data-lucide="x"></i>
+            </button>
+
+        </div>
+
+        <div class="admin-modal-body" id="subscriptionDetails"></div>
+
+    </div>
+
+</div>
+
+
+<div class="admin-toast" id="adminToast"></div>
+
+<script type="module" src="../js/subscriptions-admin.js"></script>
+<script type="module" src="../js/admin.js"></script>
+
+<script>
+    lucide.createIcons();
+
+    document.getElementById("currentYear").textContent =
+        new Date().getFullYear();
+</script>
+
+</body>
+</html>

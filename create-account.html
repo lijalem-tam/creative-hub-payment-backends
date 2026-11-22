@@ -1,0 +1,454 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Create Creator Profile | Ethiopian Creative Hub</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body>
+
+<main class="auth-layout">
+
+  <a href="dashboard.html" class="brand">
+    <span class="brand-mark">E</span>
+    Ethiopian Creative Hub
+  </a>
+
+  <form id="application-form" class="auth-card">
+
+    <span class="eyebrow">STEP 1 OF 2 · CREATOR PROFILE</span>
+
+    <h1>Tell us about your talent</h1>
+
+    <p>
+      Complete your professional profile. After submission,
+      you will continue to the payment step.
+    </p>
+
+    <label for="category">Creative Category</label>
+
+    <select id="category" name="category" required>
+      <option value="">Select your category</option>
+      <option>Video Editing</option>
+      <option>Graphic Design</option>
+      <option>Photography</option>
+      <option>Motion Graphics</option>
+      <option>UI/UX Design</option>
+      <option>Web Development</option>
+      <option>Digital Marketing</option>
+      <option>Content Creation</option>
+      <option>Other</option>
+    </select>
+
+    <label for="bio">Professional Bio</label>
+
+    <textarea
+      id="bio"
+      name="bio"
+      rows="5"
+      maxlength="1000"
+      placeholder="Tell us about your skills and experience..."
+      required
+    ></textarea>
+
+    <label for="experience">Experience</label>
+
+    <select id="experience" name="experience" required>
+      <option value="">Select experience</option>
+      <option>Beginner</option>
+      <option>1–2 years</option>
+      <option>3–5 years</option>
+      <option>5+ years</option>
+    </select>
+
+    <label for="portfolioLinks">Portfolio Links</label>
+
+    <textarea
+      id="portfolioLinks"
+      name="portfolioLinks"
+      rows="3"
+      placeholder="Add one URL per line (Behance, YouTube, website, etc.)"
+    ></textarea>
+
+    <label for="location">Location</label>
+
+    <input
+      id="location"
+      name="location"
+      type="text"
+      placeholder="e.g. Addis Ababa"
+    >
+
+    <button
+      class="btn btn-primary full"
+      type="submit"
+      id="application-submit"
+      disabled
+    >
+      Checking Account...
+    </button>
+
+    <p
+      id="application-message"
+      class="form-message"
+      role="status"
+      aria-live="polite"
+    ></p>
+
+    <a href="dashboard.html">Back to Dashboard</a>
+
+  </form>
+
+</main>
+
+<script type="module">
+
+"use strict";
+
+/* =========================================
+   FIREBASE IMPORTS
+========================================= */
+
+import { auth, db } from "./js/firebase-config.js";
+
+import {
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+import {
+  doc,
+  getDoc,
+  collection,
+  query,
+  where,
+  limit,
+  getDocs,
+  addDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+
+/* =========================================
+   CONFIGURATION
+========================================= */
+
+const PAYMENT_PAGE = "pricing.html";
+
+
+/* =========================================
+   DOM ELEMENTS
+========================================= */
+
+const appForm = document.getElementById("application-form");
+
+const appMessage = document.getElementById("application-message");
+
+const submitButton = document.getElementById("application-submit");
+
+
+/* =========================================
+   APPLICATION STATE
+========================================= */
+
+let currentUser = null;
+
+let authReady = false;
+
+let accountVerified = false;
+
+let isSubmitting = false;
+
+
+/* =========================================
+   HELPER: SHOW MESSAGE
+========================================= */
+
+function showMessage(message, type = "error") {
+
+  appMessage.textContent = message;
+
+  appMessage.className = `form-message ${type}`;
+
+}
+
+
+/* =========================================
+   HELPER: REDIRECT TO PAYMENT
+========================================= */
+
+function goToPayment(applicationId) {
+
+  const paymentUrl =
+    `${PAYMENT_PAGE}?applicationId=${encodeURIComponent(applicationId)}`;
+
+  location.replace(paymentUrl);
+
+}
+
+
+/* =========================================
+   AUTHENTICATION
+========================================= */
+
+onAuthStateChanged(auth, async (user) => {
+
+  currentUser = user;
+
+  authReady = true;
+
+  accountVerified = false;
+
+  submitButton.disabled = true;
+
+  if (!user) {
+
+    location.replace("login.html");
+
+    return;
+
+  }
+
+  try {
+
+    /* VERIFY USER ACCOUNT */
+
+    const userRef = doc(db, "users", user.uid);
+
+    const userSnap = await getDoc(userRef);
+
+    if (!userSnap.exists()) {
+
+      throw new Error("Creator account was not found.");
+
+    }
+
+    const userData = userSnap.data();
+
+    if (userData.role !== "creator") {
+
+      throw new Error("Only Creator accounts can access this page.");
+
+    }
+
+
+    /* CHECK EXISTING APPLICATION */
+
+    const existingQuery = query(
+      collection(db, "applications"),
+      where("uid", "==", user.uid),
+      limit(1)
+    );
+
+    const existingSnapshot = await getDocs(existingQuery);
+
+    if (!existingSnapshot.empty) {
+
+      const existingApplicationId =
+        existingSnapshot.docs[0].id;
+
+      goToPayment(existingApplicationId);
+
+      return;
+
+    }
+
+
+    /* ACCOUNT VERIFIED */
+
+    accountVerified = true;
+
+    submitButton.disabled = false;
+
+    submitButton.textContent = "Continue to Payment";
+
+  } catch (error) {
+
+    console.error("Account verification error:", error);
+
+    showMessage(
+      error.message || "Unable to verify your account."
+    );
+
+    submitButton.disabled = true;
+
+  }
+
+});
+
+
+/* =========================================
+   APPLICATION SUBMISSION
+========================================= */
+
+appForm.addEventListener("submit", async (event) => {
+
+  event.preventDefault();
+
+  if (isSubmitting) return;
+
+  if (!authReady || !currentUser || !accountVerified) {
+
+    showMessage("Please wait while your account is verified.");
+
+    return;
+
+  }
+
+  isSubmitting = true;
+
+  submitButton.disabled = true;
+
+  submitButton.textContent = "Saving Profile...";
+
+  showMessage("", "success");
+
+
+  try {
+
+    /* VERIFY CREATOR AGAIN */
+
+    const userRef = doc(db, "users", currentUser.uid);
+
+    const userSnap = await getDoc(userRef);
+
+    if (!userSnap.exists()) {
+
+      throw new Error("Creator account not found.");
+
+    }
+
+    const userData = userSnap.data();
+
+    if (userData.role !== "creator") {
+
+      throw new Error("Only Creator accounts can submit profiles.");
+
+    }
+
+
+    /* PREVENT DUPLICATE APPLICATION */
+
+    const existingQuery = query(
+      collection(db, "applications"),
+      where("uid", "==", currentUser.uid),
+      limit(1)
+    );
+
+    const existingSnapshot = await getDocs(existingQuery);
+
+    if (!existingSnapshot.empty) {
+
+      const existingApplicationId =
+        existingSnapshot.docs[0].id;
+
+      goToPayment(existingApplicationId);
+
+      return;
+
+    }
+
+
+    /* GET FORM DATA */
+
+    const formData = new FormData(appForm);
+
+    const portfolioLinks = String(
+      formData.get("portfolioLinks") || ""
+    )
+      .split("\n")
+      .map(link => link.trim())
+      .filter(Boolean);
+
+
+    /* BUILD APPLICATION DATA */
+
+    const applicationData = {
+
+      uid: currentUser.uid,
+
+      name: userData.name || currentUser.displayName || "",
+
+      email: currentUser.email || "",
+
+      category: String(
+        formData.get("category") || ""
+      ).trim(),
+
+      bio: String(
+        formData.get("bio") || ""
+      ).trim(),
+
+      experience: String(
+        formData.get("experience") || ""
+      ).trim(),
+
+      portfolioLinks,
+
+      location: String(
+        formData.get("location") || ""
+      ).trim(),
+
+      status: "pending",
+
+      paymentStatus: "not_submitted",
+
+      submittedAt: serverTimestamp(),
+
+      updatedAt: serverTimestamp()
+
+    };
+
+
+    /* SAVE APPLICATION TO FIRESTORE */
+
+    const applicationRef = await addDoc(
+      collection(db, "applications"),
+      applicationData
+    );
+
+
+    /* SUCCESS MESSAGE */
+
+    showMessage(
+      "Profile saved successfully. Redirecting to payment...",
+      "success"
+    );
+
+    submitButton.textContent = "Opening Payment...";
+
+
+    /* REDIRECT WITH APPLICATION ID */
+
+    goToPayment(applicationRef.id);
+
+
+  } catch (error) {
+
+    console.error("Application submission error:", error);
+
+    showMessage(
+      error.message || "Unable to save your profile."
+    );
+
+    submitButton.disabled = false;
+
+    submitButton.textContent = "Continue to Payment";
+
+  } finally {
+
+    isSubmitting = false;
+
+  }
+
+});
+
+</script>
+
+</body>
+</html>

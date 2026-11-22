@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | Ethiopian Creative Hub</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="admin-body">
+
+<div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar" id="adminSidebar">
+
+        <div class="admin-brand">
+            <div class="brand-icon">EC</div>
+
+            <div class="brand-text">
+                <h2>Creative Hub</h2>
+                <span>Administration</span>
+            </div>
+        </div>
+
+        <div class="admin-profile">
+            <div class="admin-avatar">A</div>
+
+            <div>
+                <h4>Administrator</h4>
+                <span>Super Admin</span>
+            </div>
+        </div>
+
+        <nav class="admin-navigation">
+
+            <span class="nav-label">MAIN MENU</span>
+
+            <a href="dashboard.html" class="admin-nav-link active">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="users.html" class="admin-nav-link">
+                <i data-lucide="users"></i>
+                <span>Users</span>
+            </a>
+
+            <a href="approvals.html" class="admin-nav-link">
+                <i data-lucide="badge-check"></i>
+                <span>Approvals</span>
+                <span class="nav-badge" id="approvalBadge">0</span>
+            </a>
+
+            <span class="nav-label">MANAGEMENT</span>
+
+            <a href="payments.html" class="admin-nav-link">
+                <i data-lucide="wallet"></i>
+                <span>Payments</span>
+            </a>
+
+            <a href="subscriptions.html" class="admin-nav-link">
+                <i data-lucide="credit-card"></i>
+                <span>Subscriptions</span>
+            </a>
+
+            <span class="nav-label">WEBSITE</span>
+
+            <a href="../index.html" class="admin-nav-link">
+                <i data-lucide="globe"></i>
+                <span>View Website</span>
+            </a>
+
+        </nav>
+
+        <div class="admin-sidebar-bottom">
+
+            <button class="admin-nav-link" id="adminLogout">
+                <i data-lucide="log-out"></i>
+                <span>Logout</span>
+            </button>
+
+            <div class="admin-sidebar-footer">
+                <p>Developed by</p>
+                <strong>Lijalem Tamire</strong>
+                <span>Creative Hub</span>
+            </div>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="admin-main">
+
+        <!-- TOPBAR -->
+        <header class="admin-topbar">
+
+            <div class="topbar-left">
+
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i data-lucide="menu"></i>
+                </button>
+
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Welcome to your administration panel.</p>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <button class="admin-icon-button" id="notificationBtn">
+                    <i data-lucide="bell"></i>
+                    <span class="notification-dot"></span>
+                </button>
+
+                <div class="topbar-admin">
+                    <div class="admin-avatar small">A</div>
+
+                    <div class="topbar-admin-info">
+                        <strong>Administrator</strong>
+                        <span>Admin Account</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- DASHBOARD CONTENT -->
+        <section class="admin-content">
+
+            <!-- STATISTICS -->
+            <div class="admin-stats-grid">
+
+                <div class="admin-stat-card">
+
+                    <div class="admin-stat-top">
+                        <span>Total Users</span>
+                        <div class="stat-icon purple">
+                            <i data-lucide="users"></i>
+                        </div>
+                    </div>
+
+                    <h2 id="totalUsers">0</h2>
+
+                    <p class="stat-description">
+                        Registered platform users
+                    </p>
+
+                </div>
+
+                <div class="admin-stat-card">
+
+                    <div class="admin-stat-top">
+                        <span>Creators</span>
+                        <div class="stat-icon blue">
+                            <i data-lucide="user-round"></i>
+                        </div>
+                    </div>
+
+                    <h2 id="totalCreators">0</h2>
+
+                    <p class="stat-description">
+                        Creative professionals
+                    </p>
+
+                </div>
+
+                <div class="admin-stat-card">
+
+                    <div class="admin-stat-top">
+                        <span>Pending Approvals</span>
+                        <div class="stat-icon orange">
+                            <i data-lucide="clock"></i>
+                        </div>
+                    </div>
+
+                    <h2 id="pendingApprovals">0</h2>
+
+                    <p class="stat-description">
+                        Awaiting administrator review
+                    </p>
+
+                </div>
+
+                <div class="admin-stat-card">
+
+                    <div class="admin-stat-top">
+                        <span>Total Revenue</span>
+                        <div class="stat-icon green">
+                            <i data-lucide="chart-no-axes-combined"></i>
+                        </div>
+                    </div>
+
+                    <h2 id="totalRevenue">0 ETB</h2>
+
+                    <p class="stat-description">
+                        Total recorded payments
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- QUICK ACTIONS -->
+            <div class="admin-section">
+
+                <div class="admin-section-header">
+                    <div>
+                        <h2>Quick Actions</h2>
+                        <p>Manage your platform efficiently.</p>
+                    </div>
+                </div>
+
+                <div class="quick-actions-grid">
+
+                    <a href="users.html" class="quick-action-card">
+                        <i data-lucide="users"></i>
+                        <h3>Manage Users</h3>
+                        <p>View and manage registered accounts.</p>
+                    </a>
+
+                    <a href="approvals.html" class="quick-action-card">
+                        <i data-lucide="shield-check"></i>
+                        <h3>Review Creators</h3>
+                        <p>Approve or reject creator applications.</p>
+                    </a>
+
+                    <a href="payments.html" class="quick-action-card">
+                        <i data-lucide="wallet"></i>
+                        <h3>Payments</h3>
+                        <p>Monitor payment transactions.</p>
+                    </a>
+
+                    <a href="subscriptions.html" class="quick-action-card">
+                        <i data-lucide="credit-card"></i>
+                        <h3>Subscriptions</h3>
+                        <p>Manage membership plans.</p>
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- RECENT USERS -->
+            <div class="admin-section">
+
+                <div class="admin-section-header">
+
+                    <div>
+                        <h2>Recent Users</h2>
+                        <p>Latest registrations on your platform.</p>
+                    </div>
+
+                    <a href="users.html" class="admin-text-link">
+                        View All
+                        <i data-lucide="arrow-right"></i>
+                    </a>
+
+                </div>
+
+                <div class="admin-table-container">
+
+                    <table class="admin-table">
+
+                        <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Email</th>
+                                <th>Account Type</th>
+                                <th>Status</th>
+                                <th>Joined</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="recentUsersTable">
+
+                            <tr>
+                                <td colspan="5" class="table-empty">
+                                    Loading users...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <!-- RECENT APPROVALS -->
+            <div class="admin-section">
+
+                <div class="admin-section-header">
+
+                    <div>
+                        <h2>Pending Approvals</h2>
+                        <p>Creators waiting for verification.</p>
+                    </div>
+
+                    <a href="approvals.html" class="admin-text-link">
+                        Review All
+                        <i data-lucide="arrow-right"></i>
+                    </a>
+
+                </div>
+
+                <div class="admin-table-container">
+
+                    <table class="admin-table">
+
+                        <thead>
+                            <tr>
+                                <th>Creator</th>
+                                <th>Category</th>
+                                <th>Portfolio</th>
+                                <th>Submitted</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="recentApprovalsTable">
+
+                            <tr>
+                                <td colspan="5" class="table-empty">
+                                    Loading approvals...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="admin-footer">
+
+            <p>
+                © <span id="currentYear"></span>
+                Ethiopian Creative Hub.
+                All rights reserved.
+            </p>
+
+            <p>
+                Developed by <strong>Lijalem Tamire</strong>
+            </p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- MOBILE OVERLAY -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- SCRIPTS -->
+<script type="module" src="../js/firebase-config.js"></script>
+<script type="module" src="../js/admin.js"></script>
+
+<script>
+    lucide.createIcons();
+
+    document.getElementById("currentYear").textContent =
+        new Date().getFullYear();
+</script>
+
+</body>
+</html>

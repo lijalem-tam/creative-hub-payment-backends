@@ -1,0 +1,551 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | Ethiopian Creative Hub</title>
+
+    <meta
+        name="description"
+        content="Join Ethiopian Creative Hub, showcase your creative skills, build your portfolio, and connect with opportunities."
+    >
+
+    <meta name="theme-color" content="#faf8f4">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+
+    <style>
+        :root {
+            --auth-bg: #faf8f4;
+            --auth-card: #ffffff;
+            --auth-primary: #ef6b55;
+            --auth-primary-dark: #d95743;
+            --auth-navy: #18233d;
+            --auth-muted: #747b89;
+            --auth-border: #e9e7e2;
+            --auth-yellow: #f5c76b;
+            --auth-radius: 20px;
+            --auth-shadow: 0 20px 60px rgba(24, 35, 61, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--auth-bg);
+            color: var(--auth-navy);
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+        }
+
+        .auth-layout {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 35px 20px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-layout::before,
+        .auth-layout::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            filter: blur(2px);
+        }
+
+        .auth-layout::before {
+            width: 330px;
+            height: 330px;
+            background: rgba(245, 199, 107, 0.13);
+            top: -150px;
+            left: -120px;
+        }
+
+        .auth-layout::after {
+            width: 380px;
+            height: 380px;
+            background: rgba(239, 107, 85, 0.08);
+            bottom: -180px;
+            right: -150px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 11px;
+            margin-bottom: 28px;
+            color: var(--auth-navy);
+            font-size: 19px;
+            font-weight: 800;
+            text-decoration: none;
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand-mark {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            border-radius: 13px;
+            color: white;
+            font-size: 23px;
+            font-weight: 900;
+            background: linear-gradient(
+                135deg,
+                var(--auth-primary),
+                #f3a16d
+            );
+            box-shadow: 0 7px 18px rgba(239, 107, 85, 0.24);
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 490px;
+            padding: 38px;
+            background: var(--auth-card);
+            border: 1px solid rgba(24, 35, 61, 0.06);
+            border-radius: var(--auth-radius);
+            box-shadow: var(--auth-shadow);
+            position: relative;
+            z-index: 1;
+            animation: authEnter 0.65s ease both;
+        }
+
+        @keyframes authEnter {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .eyebrow {
+            display: inline-block;
+            margin-bottom: 12px;
+            color: var(--auth-primary);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .auth-card h1 {
+            margin: 0;
+            font-size: clamp(27px, 5vw, 34px);
+            font-weight: 850;
+            letter-spacing: -1.3px;
+        }
+
+        .auth-description {
+            margin: 12px 0 27px;
+            color: var(--auth-muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .form-group {
+            margin-bottom: 19px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .form-group input {
+            width: 100%;
+            height: 49px;
+            padding: 0 14px;
+            border: 1px solid var(--auth-border);
+            border-radius: 11px;
+            outline: none;
+            background: #fff;
+            color: var(--auth-navy);
+            font-size: 14px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-group input:focus {
+            border-color: var(--auth-primary);
+            box-shadow: 0 0 0 4px rgba(239, 107, 85, 0.10);
+        }
+
+        .form-group input::placeholder {
+            color: #a6a9b0;
+        }
+
+        .password-input {
+            padding-right: 75px !important;
+        }
+
+        .toggle-password {
+            position: absolute;
+            top: 50%;
+            right: 12px;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: var(--auth-primary-dark);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .terms-option {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin: 7px 0 23px;
+            color: var(--auth-muted);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .terms-option input {
+            margin-top: 3px;
+            accent-color: var(--auth-primary);
+            cursor: pointer;
+        }
+
+        .terms-option a,
+        .auth-switch a {
+            color: var(--auth-primary-dark);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .terms-option a:hover,
+        .auth-switch a:hover {
+            text-decoration: underline;
+        }
+
+        .btn-primary {
+            width: 100%;
+            min-height: 51px;
+            border: none;
+            border-radius: 11px;
+            background: linear-gradient(
+                135deg,
+                var(--auth-primary),
+                #f08b64
+            );
+            color: white;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 8px 18px rgba(239, 107, 85, 0.20);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 23px rgba(239, 107, 85, 0.27);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .form-message {
+            min-height: 20px;
+            margin: 14px 0 0;
+            font-size: 13px;
+            line-height: 1.5;
+            text-align: center;
+        }
+
+        .auth-switch {
+            margin: 22px 0 16px;
+            color: var(--auth-muted);
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .back-home {
+            display: block;
+            color: var(--auth-muted);
+            font-size: 12px;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .back-home:hover {
+            color: var(--auth-primary-dark);
+        }
+
+        .auth-footer {
+            margin-top: 26px;
+            color: #999ca5;
+            font-size: 12px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        @media (max-width: 520px) {
+            .auth-layout {
+                padding: 24px 14px;
+            }
+
+            .auth-card {
+                padding: 27px 21px;
+            }
+
+            .brand {
+                font-size: 16px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="auth-layout">
+
+        <a href="index.html" class="brand">
+            <span class="brand-mark">E</span>
+            <span>Ethiopian Creative Hub</span>
+        </a>
+
+        <form id="register-form" class="auth-card">
+
+            <span class="eyebrow">JOIN OUR COMMUNITY</span>
+
+            <h1>Create your account</h1>
+
+            <p class="auth-description">
+                Start showcasing your creative skills, build your portfolio,
+                and connect with exciting opportunities.
+            </p>
+
+            <!-- FULL NAME -->
+
+            <div class="form-group">
+                <label for="register-name">Full Name</label>
+
+                <input
+                    id="register-name"
+                    type="text"
+                    name="fullName"
+                    placeholder="Enter your full name"
+                    autocomplete="name"
+                    minlength="2"
+                    maxlength="100"
+                    required
+                >
+            </div>
+
+            <!-- EMAIL -->
+
+            <div class="form-group">
+                <label for="register-email">Email Address</label>
+
+                <input
+                    id="register-email"
+                    type="email"
+                    name="email"
+                    placeholder="example@gmail.com"
+                    autocomplete="email"
+                    maxlength="254"
+                    required
+                >
+            </div>
+
+            <!-- PHONE -->
+
+            <div class="form-group">
+                <label for="register-phone">
+                    Phone Number <span style="color:#999;">(Optional)</span>
+                </label>
+
+                <input
+                    id="register-phone"
+                    type="tel"
+                    name="phone"
+                    placeholder="+251 9..."
+                    autocomplete="tel"
+                    maxlength="20"
+                >
+            </div>
+
+            <!-- PASSWORD -->
+
+            <div class="form-group">
+                <label for="register-password">Password</label>
+
+                <div class="input-wrapper">
+
+                    <input
+                        id="register-password"
+                        class="password-input"
+                        type="password"
+                        name="password"
+                        placeholder="At least 8 characters"
+                        minlength="8"
+                        autocomplete="new-password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="toggle-password"
+                        data-target="register-password"
+                        aria-label="Show password"
+                    >
+                        Show
+                    </button>
+
+                </div>
+            </div>
+
+            <!-- CONFIRM PASSWORD -->
+
+            <div class="form-group">
+                <label for="confirm-password">Confirm Password</label>
+
+                <div class="input-wrapper">
+
+                    <input
+                        id="confirm-password"
+                        class="password-input"
+                        type="password"
+                        name="confirmPassword"
+                        placeholder="Enter your password again"
+                        minlength="8"
+                        autocomplete="new-password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="toggle-password"
+                        data-target="confirm-password"
+                        aria-label="Show confirm password"
+                    >
+                        Show
+                    </button>
+
+                </div>
+            </div>
+
+            <!-- TERMS -->
+
+            <label class="terms-option">
+
+                <input
+                    type="checkbox"
+                    name="terms"
+                    required
+                >
+
+                <span>
+                    I agree to the
+                    <a href="about.html">
+                        platform terms and conditions
+                    </a>.
+                </span>
+
+            </label>
+
+            <!-- SUBMIT -->
+
+            <button
+                type="submit"
+                class="btn btn-primary full"
+                id="register-button"
+            >
+                Create Creator Account
+            </button>
+
+            <p
+                id="form-message"
+                class="form-message"
+                role="status"
+                aria-live="polite"
+            ></p>
+
+            <!-- LOGIN -->
+
+            <p class="auth-switch">
+                Already have an account?
+                <a href="login.html">Login</a>
+            </p>
+
+            <a href="index.html" class="back-home">
+                ← Back to homepage
+            </a>
+
+        </form>
+
+        <footer class="auth-footer">
+            © 2026 Ethiopian Creative Hub. All rights reserved.
+        </footer>
+
+    </main>
+
+    <!-- PASSWORD VISIBILITY -->
+
+    <script>
+        document.querySelectorAll(".toggle-password").forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                const target = document.getElementById(
+                    button.dataset.target
+                );
+
+                if (!target) return;
+
+                const isPassword = target.type === "password";
+
+                target.type = isPassword ? "text" : "password";
+
+                button.textContent = isPassword ? "Hide" : "Show";
+
+                button.setAttribute(
+                    "aria-label",
+                    isPassword ? "Hide password" : "Show password"
+                );
+
+            });
+
+        });
+    </script>
+
+    <!-- EXISTING FIREBASE REGISTRATION SYSTEM -->
+
+    <script type="module" src="js/auth.js"></script>
+
+</body>
+</html>

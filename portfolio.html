@@ -1,0 +1,352 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Creator Portfolio | Ethiopian Creative Hub</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/portfolio.css">
+</head>
+
+<body>
+
+<header class="site-header">
+  <a href="index.html" class="brand">
+    <span class="brand-mark">E</span>
+    Ethiopian Creative Hub
+  </a>
+
+  <nav>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="explore.html">Explore</a>
+    <a href="login.html">Login</a>
+  </nav>
+</header>
+
+<main class="portfolio-page">
+
+  <!-- PORTFOLIO INTRO -->
+  <section class="portfolio-hero">
+    <span class="eyebrow">CREATIVE PORTFOLIO</span>
+
+    <h1>
+      Showcase Your
+      <span class="gradient-text">Creative Skills</span>
+    </h1>
+
+    <p>
+      Present your work, skills, creativity and professional projects
+      in one beautiful portfolio.
+    </p>
+
+    <div class="portfolio-hero-actions">
+      <a href="#upload-section" class="btn btn-primary">
+        + Add New Project
+      </a>
+
+      <a href="#projects-section" class="btn btn-secondary">
+        Explore Projects
+      </a>
+    </div>
+  </section>
+
+  <!-- CREATOR SKILLS -->
+  <section class="portfolio-section">
+
+    <div class="section-heading">
+      <span class="eyebrow">YOUR EXPERTISE</span>
+      <h2>Creative Skills</h2>
+      <p>Select all the skills you offer as a professional creator.</p>
+    </div>
+
+    <div class="skills-grid" id="creator-skills">
+
+      <label class="skill-card">
+        <input type="checkbox" name="skills" value="Video Editing">
+        <span class="skill-icon">🎬</span>
+        <span class="skill-name">Video Editing</span>
+      </label>
+
+      <label class="skill-card">
+        <input type="checkbox" name="skills" value="Graphic Design">
+        <span class="skill-icon">🎨</span>
+        <span class="skill-name">Graphic Design</span>
+      </label>
+
+      <label class="skill-card">
+        <input type="checkbox" name="skills" value="Web Development">
+        <span class="skill-icon">💻</span>
+        <span class="skill-name">Web Development</span>
+      </label>
+
+      <label class="skill-card">
+        <input type="checkbox" name="skills" value="Photography">
+        <span class="skill-icon">📸</span>
+        <span class="skill-name">Photography</span>
+      </label>
+
+      <label class="skill-card">
+        <input type="checkbox" name="skills" value="Content Creation">
+        <span class="skill-icon">📱</span>
+        <span class="skill-name">Content Creation</span>
+      </label>
+
+      <label class="skill-card">
+        <input type="checkbox" name="skills" value="Digital Marketing">
+        <span class="skill-icon">📈</span>
+        <span class="skill-name">Digital Marketing</span>
+      </label>
+
+      <label class="skill-card">
+        <input type="checkbox" name="skills" value="UI/UX Design">
+        <span class="skill-icon">✨</span>
+        <span class="skill-name">UI/UX Design</span>
+      </label>
+
+      <label class="skill-card">
+        <input type="checkbox" name="skills" value="Animation">
+        <span class="skill-icon">🎞️</span>
+        <span class="skill-name">Animation</span>
+      </label>
+
+    </div>
+
+    <button type="button" id="save-skills" class="btn btn-primary">
+      Save My Skills
+    </button>
+
+    <p id="skills-message" class="form-message"></p>
+
+  </section>
+
+  <!-- UPLOAD PROJECT -->
+  <section class="portfolio-section" id="upload-section">
+
+    <div class="section-heading">
+      <span class="eyebrow">ADD YOUR WORK</span>
+      <h2>Upload New Project</h2>
+      <p>
+        Upload your project directly or share it through Google Drive.
+      </p>
+    </div>
+
+    <div class="portfolio-form-card">
+
+      <form id="portfolio-form">
+
+        <label>
+  Professional Account ID (Optional)
+  <input
+    type="text"
+    id="account-id"
+    placeholder="Enter your professional account ID (optional)"
+  >
+</label>
+        <label>
+          Project Title
+          <input
+            type="text"
+            name="title"
+            placeholder="e.g. Brand promotional video"
+            required
+          >
+        </label>
+
+        <label>
+          Project Category
+          <select name="category" required>
+            <option value="">Select project category</option>
+            <option value="Video Editing">Video Editing</option>
+            <option value="Graphic Design">Graphic Design</option>
+            <option value="Web Development">Web Development</option>
+            <option value="Photography">Photography</option>
+            <option value="Content Creation">Content Creation</option>
+            <option value="Digital Marketing">Digital Marketing</option>
+            <option value="UI/UX Design">UI/UX Design</option>
+            <option value="Animation">Animation</option>
+            <option value="Other">Other</option>
+          </select>
+        </label>
+
+        <label>
+          Project Description
+          <textarea
+            name="description"
+            rows="4"
+            placeholder="Describe your project, tools used and your role..."
+          ></textarea>
+        </label>
+
+        <!-- PROJECT SOURCE -->
+        <div class="project-source-section">
+
+          <h3>Choose Project Upload Method</h3>
+
+          <div class="project-source-options">
+
+            <label class="skill-card">
+              <input
+                type="radio"
+                name="projectSource"
+                value="file"
+                checked
+              >
+              <span class="skill-icon">📁</span>
+              <span class="skill-name">Direct Upload</span>
+              <small>Choose from your device</small>
+            </label>
+
+            <label class="skill-card">
+              <input
+                type="radio"
+                name="projectSource"
+                value="drive"
+              >
+              <span class="skill-icon">☁️</span>
+              <span class="skill-name">Google Drive</span>
+              <small>Share a project link</small>
+            </label>
+
+          </div>
+
+          <!-- DIRECT FILE UPLOAD -->
+          <div id="direct-upload-box">
+
+            <label>
+              Project Image or Video
+              <input
+                type="file"
+                id="project-file"
+                name="projectFile"
+                accept="image/*,video/mp4,video/webm"
+                required
+              >
+            </label>
+
+            <small>
+              Select an image or video from your device.
+            </small>
+
+          </div>
+
+          <!-- GOOGLE DRIVE LINK -->
+          <div id="drive-upload-box" hidden>
+
+            <label>
+              Google Drive Project Link
+              <input
+                type="url"
+                id="project-drive-link"
+                name="driveLink"
+                placeholder="https://drive.google.com/file/d/..."
+                disabled
+              >
+            </label>
+
+            <small>
+              Set Google Drive sharing permission to
+              "Anyone with the link – Viewer".
+            </small>
+
+          </div>
+
+        </div>
+
+        <button class="btn btn-primary full" type="submit">
+          Upload Project
+        </button>
+
+        <p id="portfolio-message" class="form-message"></p>
+
+      </form>
+
+    </div>
+
+  </section>
+
+  <!-- MY PROJECTS -->
+  <section class="portfolio-section" id="projects-section">
+
+    <div class="section-heading">
+      <span class="eyebrow">CREATIVE WORK</span>
+      <h2>My Projects</h2>
+      <p>Explore projects across different creative disciplines.</p>
+    </div>
+
+    <div class="project-filters" id="project-filters">
+
+      <button class="filter-btn active" data-filter="all">
+        All Projects
+      </button>
+
+      <button class="filter-btn" data-filter="Video Editing">
+        Video Editing
+      </button>
+
+      <button class="filter-btn" data-filter="Graphic Design">
+        Graphic Design
+      </button>
+
+      <button class="filter-btn" data-filter="Web Development">
+        Web Development
+      </button>
+
+      <button class="filter-btn" data-filter="Photography">
+        Photography
+      </button>
+
+    </div>
+
+    <div id="portfolio-grid" class="creator-grid">
+      Loading projects...
+    </div>
+
+  </section>
+
+</main>
+
+<!-- SWITCH UPLOAD METHOD -->
+<script>
+  const sourceOptions = document.querySelectorAll(
+    'input[name="projectSource"]'
+  );
+
+  const directBox = document.getElementById("direct-upload-box");
+  const driveBox = document.getElementById("drive-upload-box");
+
+  const projectFile = document.getElementById("project-file");
+  const driveLink = document.getElementById("project-drive-link");
+
+  sourceOptions.forEach(option => {
+    option.addEventListener("change", () => {
+
+      const isDrive = option.value === "drive" && option.checked;
+
+      directBox.hidden = isDrive;
+      driveBox.hidden = !isDrive;
+
+      projectFile.required = !isDrive;
+      projectFile.disabled = isDrive;
+
+      driveLink.required = isDrive;
+      driveLink.disabled = !isDrive;
+
+      if (isDrive) {
+        projectFile.value = "";
+      } else {
+        driveLink.value = "";
+      }
+
+    });
+  });
+</script>
+
+<script type="module" src="js/portfolio.js"></script>
+
+</body>
+</html>

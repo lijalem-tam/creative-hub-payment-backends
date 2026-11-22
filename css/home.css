@@ -1,0 +1,637 @@
+
+/* ==========================================
+   ETHIOPIAN CREATIVE HUB
+   HOMEPAGE DESIGN SYSTEM
+   Ivory / Coral / Warm Gold
+========================================== */
+
+:root {
+  --home-coral: #ed6748;
+  --home-coral-dark: #d94e32;
+  --home-ivory: #faf7f1;
+  --home-white: #ffffff;
+  --home-text: #352b27;
+  --home-muted: #887970;
+  --home-border: #eee4d9;
+  --home-gold: #f4c75e;
+  --home-green: #39866c;
+}
+
+/* ==========================================
+   PAGE
+========================================== */
+
+body {
+  background: var(--home-ivory);
+  color: var(--home-text);
+  overflow-x: hidden;
+}
+
+main {
+  width: 100%;
+}
+
+section {
+  scroll-margin-top: 90px;
+}
+
+/* ==========================================
+   NAVIGATION
+========================================== */
+
+.site-header {
+  min-height: 78px;
+  padding: 14px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  background: rgba(250, 247, 241, .96);
+  border-bottom: 1px solid var(--home-border);
+  box-shadow: 0 4px 20px rgba(76, 52, 38, .04);
+  backdrop-filter: blur(16px);
+}
+
+.site-header .brand {
+  color: var(--home-text);
+}
+
+.site-header .brand-mark {
+  background: linear-gradient(135deg, #ed6748, #f5a45e);
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px 25px;
+}
+
+.main-nav a {
+  color: #796a61;
+  font-size: 13px;
+  font-weight: 600;
+  transition: color .2s ease;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+  color: var(--home-coral);
+}
+
+.main-nav .btn-primary {
+  color: white;
+}
+
+/* ==========================================
+   HERO
+========================================== */
+
+.hero {
+  width: min(1380px, 100%);
+  min-height: 570px;
+  margin: 25px auto;
+  padding: 65px 6%;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  align-items: center;
+  gap: 55px;
+}
+
+.hero-content {
+  width: 100%;
+  max-width: 700px;
+}
+
+.hero-content .eyebrow {
+  display: inline-block;
+  padding: 9px 15px;
+  margin-bottom: 18px;
+
+  color: var(--home-coral-dark);
+  background: #fff0e9;
+  border-radius: 30px;
+
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.hero h1 {
+  max-width: 680px;
+  font-size: clamp(42px, 6vw, 78px);
+  line-height: 1.06;
+  letter-spacing: -3.5px;
+  font-weight: 800;
+}
+
+.hero .accent {
+  background: linear-gradient(120deg, #ed6748, #e9a34d);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  max-width: 570px;
+  margin: 23px 0;
+  color: var(--home-muted);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.hero .actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin-top: 28px;
+}
+
+.hero .btn-primary {
+  color: white;
+  background: linear-gradient(120deg, #ed6748, #f5a45e);
+  box-shadow: 0 8px 20px rgba(237, 103, 72, .17);
+}
+
+.hero .btn-primary:hover {
+  color: white;
+  box-shadow: 0 12px 25px rgba(237, 103, 72, .25);
+}
+
+.hero .btn-outline {
+  color: var(--home-coral-dark);
+  border-color: #efb4a2;
+}
+
+.hero .btn-outline:hover {
+  color: white;
+  background: var(--home-coral);
+}
+
+.hero-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 25px;
+  color: var(--home-muted);
+  font-size: 12px;
+}
+
+.hero-note span {
+  color: var(--home-green);
+  font-weight: 800;
+}
+
+/* ==========================================
+   HERO VISUAL PANEL
+========================================== */
+
+.hero-panel {
+  min-height: 420px;
+  padding: 25px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 22px;
+
+  position: relative;
+  overflow: hidden;
+
+  background:
+    radial-gradient(circle at 15% 20%, #ffd9c8, transparent 45%),
+    radial-gradient(circle at 90% 85%, #ffe6a9, transparent 45%),
+    #f7e9da;
+
+  border: 1px solid #f0dfd0;
+  border-radius: 32px;
+  box-shadow: 0 25px 60px rgba(115, 76, 49, .10);
+}
+
+.hero-orb {
+  width: 105px;
+  height: 105px;
+  display: grid;
+  place-items: center;
+
+  color: white;
+  background: linear-gradient(135deg, #ed6748, #f5b45e);
+  border-radius: 50%;
+
+  font-size: 50px;
+  box-shadow: 0 15px 35px rgba(237, 103, 72, .2);
+}
+
+.hero-floating-card {
+  width: min(100%, 330px);
+  padding: 17px 20px;
+
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  background: rgba(255, 255, 255, .94);
+  border: 1px solid rgba(255, 255, 255, .8);
+  border-radius: 17px;
+  box-shadow: 0 12px 30px rgba(85, 57, 39, .10);
+  backdrop-filter: blur(12px);
+}
+
+.hero-floating-card > span {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+
+  background: #fff0e9;
+  border-radius: 13px;
+  font-size: 23px;
+}
+
+.hero-floating-card strong {
+  display: block;
+  color: var(--home-text);
+  font-size: 14px;
+}
+
+.hero-floating-card small {
+  display: block;
+  margin-top: 3px;
+  color: var(--home-muted);
+  font-size: 11px;
+}
+
+/* ==========================================
+   SECTIONS
+========================================== */
+
+.section {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 75px 5%;
+}
+
+.section-heading {
+  max-width: 760px;
+  margin: 0 auto 45px;
+  text-align: center;
+}
+
+.section-heading .eyebrow {
+  color: var(--home-coral);
+}
+
+.section-heading h2 {
+  margin: 12px 0 15px;
+  font-size: clamp(30px, 4vw, 47px);
+  letter-spacing: -1.5px;
+}
+
+.section-heading p {
+  color: var(--home-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* ==========================================
+   CREATIVE CATEGORIES
+========================================== */
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.category-card {
+  min-width: 0;
+  min-height: 205px;
+  padding: 26px;
+
+  display: block;
+
+  background: var(--home-white);
+  border: 1px solid var(--home-border);
+  border-radius: 21px;
+  box-shadow: 0 5px 18px rgba(76, 52, 38, .035);
+
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease,
+    border-color .25s ease;
+}
+
+.category-card:hover {
+  transform: translateY(-6px);
+  border-color: #f2b39f;
+  box-shadow: 0 18px 38px rgba(76, 52, 38, .09);
+}
+
+.category-icon {
+  width: 56px;
+  height: 56px;
+  margin-bottom: 18px;
+
+  display: grid;
+  place-items: center;
+
+  color: var(--home-coral);
+  background: #fff0e9;
+  border-radius: 16px;
+  font-size: 25px;
+}
+
+.category-card:nth-child(3n + 2) .category-icon {
+  color: #b17b2d;
+  background: #fff5dc;
+}
+
+.category-card h3 {
+  margin: 0 0 9px;
+  color: var(--home-text);
+  font-size: 17px;
+}
+
+.category-card p {
+  color: var(--home-muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* ==========================================
+   CREATIVE JOURNEY
+========================================== */
+
+.journey-section {
+  max-width: 1180px;
+  margin: 45px auto;
+  padding: 75px 30px;
+
+  background:
+    radial-gradient(circle at 10% 10%, #ffe3d6, transparent 40%),
+    radial-gradient(circle at 90% 90%, #ffedc5, transparent 40%),
+    #fff4eb;
+
+  border: 1px solid #f1dfd0;
+  border-radius: 32px;
+}
+
+.journey-section .section-heading {
+  margin-bottom: 0;
+}
+
+.journey-section .btn {
+  margin-top: 25px;
+  color: white;
+  background: linear-gradient(120deg, #ed6748, #f5a45e);
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.site-footer {
+  margin-top: 65px;
+  padding: 40px 20px;
+
+  color: #eadbd1;
+  background: #352b27;
+  text-align: center;
+  font-size: 13px;
+}
+
+.site-footer p {
+  margin: 7px 0;
+  color: #d5c4b8;
+}
+
+.site-footer a {
+  color: #ffad8f;
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 1000px) {
+
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    padding: 50px 5%;
+  }
+
+  .hero-content {
+    max-width: 800px;
+  }
+
+  .hero-panel {
+    min-height: 340px;
+  }
+
+  .category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .journey-section {
+    margin-left: 20px;
+    margin-right: 20px;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 600px) {
+
+  .site-header {
+    padding: 13px 17px;
+    gap: 14px;
+  }
+
+  .site-header .brand {
+    font-size: 15px;
+  }
+
+  .site-header .brand-mark {
+    width: 37px;
+    height: 37px;
+    font-size: 19px;
+  }
+
+  .main-nav {
+    width: 100%;
+    justify-content: flex-start;
+    gap: 10px 16px;
+  }
+
+  .main-nav a {
+    font-size: 12px;
+  }
+
+  .main-nav .btn {
+    min-height: 37px;
+    padding: 9px 13px;
+  }
+
+  .hero {
+    min-height: auto;
+    margin: 10px auto;
+    padding: 35px 19px;
+    gap: 28px;
+  }
+
+  .hero h1 {
+    font-size: clamp(38px, 10.5vw, 53px);
+    letter-spacing: -2px;
+  }
+
+  .hero p {
+    margin: 18px 0;
+    font-size: 14px;
+  }
+
+  .hero .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero .actions .btn {
+    width: 100%;
+  }
+
+  .hero-note {
+    align-items: flex-start;
+    font-size: 11px;
+  }
+
+  .hero-panel {
+    min-height: 280px;
+    padding: 20px;
+    border-radius: 22px;
+    gap: 14px;
+  }
+
+  .hero-orb {
+    width: 75px;
+    height: 75px;
+    font-size: 35px;
+  }
+
+  .hero-floating-card {
+    width: 100%;
+    padding: 13px;
+  }
+
+  .hero-floating-card > span {
+    width: 42px;
+    height: 42px;
+    font-size: 20px;
+  }
+
+  .hero-floating-card strong {
+    font-size: 12px;
+  }
+
+  .section {
+    padding: 48px 18px;
+  }
+
+  .section-heading {
+    margin-bottom: 28px;
+  }
+
+  .section-heading h2 {
+    font-size: 30px;
+  }
+
+  .section-heading p {
+    font-size: 13px;
+  }
+
+  .category-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .category-card {
+    min-height: auto;
+    padding: 22px;
+  }
+
+  .category-icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 13px;
+    font-size: 21px;
+  }
+
+  .journey-section {
+    margin: 25px 14px;
+    padding: 42px 18px;
+    border-radius: 22px;
+  }
+
+  .site-footer {
+    margin-top: 40px;
+    padding: 30px 17px;
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 360px) {
+
+  .site-header .brand {
+    font-size: 13px;
+  }
+
+  .main-nav {
+    gap: 9px 12px;
+  }
+
+  .main-nav a {
+    font-size: 11px;
+  }
+
+  .hero h1 {
+    font-size: 36px;
+  }
+
+  .hero-panel {
+    padding: 14px;
+  }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .hero,
+  .category-card,
+  .hero-floating-card {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  * {
+    scroll-behavior: auto !important;
+  }
+}

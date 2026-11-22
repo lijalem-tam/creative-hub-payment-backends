@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>User Management | Ethiopian Creative Hub</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="admin-body">
+
+<div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar" id="adminSidebar">
+
+        <div class="admin-brand">
+            <div class="brand-icon">EC</div>
+
+            <div class="brand-text">
+                <h2>Creative Hub</h2>
+                <span>Administration</span>
+            </div>
+        </div>
+
+        <div class="admin-profile">
+            <div class="admin-avatar">A</div>
+
+            <div>
+                <h4>Administrator</h4>
+                <span>Super Admin</span>
+            </div>
+        </div>
+
+        <nav class="admin-navigation">
+
+            <span class="nav-label">MAIN MENU</span>
+
+            <a href="dashboard.html" class="admin-nav-link">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="users.html" class="admin-nav-link active">
+                <i data-lucide="users"></i>
+                <span>Users</span>
+            </a>
+
+            <a href="approvals.html" class="admin-nav-link">
+                <i data-lucide="badge-check"></i>
+                <span>Approvals</span>
+                <span class="nav-badge" id="approvalBadge">0</span>
+            </a>
+
+            <span class="nav-label">MANAGEMENT</span>
+
+            <a href="payments.html" class="admin-nav-link">
+                <i data-lucide="wallet"></i>
+                <span>Payments</span>
+            </a>
+
+            <a href="subscriptions.html" class="admin-nav-link">
+                <i data-lucide="credit-card"></i>
+                <span>Subscriptions</span>
+            </a>
+
+            <span class="nav-label">WEBSITE</span>
+
+            <a href="../index.html" class="admin-nav-link">
+                <i data-lucide="globe"></i>
+                <span>View Website</span>
+            </a>
+
+        </nav>
+
+        <div class="admin-sidebar-bottom">
+
+            <button class="admin-nav-link" id="adminLogout">
+                <i data-lucide="log-out"></i>
+                <span>Logout</span>
+            </button>
+
+            <div class="admin-sidebar-footer">
+                <p>Developed by</p>
+                <strong>Lijalem Tamire</strong>
+                <span>Creative Hub</span>
+            </div>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN -->
+    <main class="admin-main">
+
+        <!-- TOPBAR -->
+        <header class="admin-topbar">
+
+            <div class="topbar-left">
+
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i data-lucide="menu"></i>
+                </button>
+
+                <div>
+                    <h1>User Management</h1>
+                    <p>Manage all registered platform users.</p>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <button class="admin-icon-button" id="notificationBtn">
+                    <i data-lucide="bell"></i>
+                </button>
+
+                <div class="topbar-admin">
+
+                    <div class="admin-avatar small">A</div>
+
+                    <div class="topbar-admin-info">
+                        <strong>Administrator</strong>
+                        <span>Admin Account</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- CONTENT -->
+        <section class="admin-content">
+
+            <!-- STATISTICS -->
+            <div class="admin-stats-grid">
+
+                <div class="admin-stat-card">
+
+                    <div class="admin-stat-top">
+                        <span>Total Users</span>
+
+                        <div class="stat-icon purple">
+                            <i data-lucide="users"></i>
+                        </div>
+                    </div>
+
+                    <h2 id="usersTotal">0</h2>
+                    <p class="stat-description">All registered accounts</p>
+
+                </div>
+
+                <div class="admin-stat-card">
+
+                    <div class="admin-stat-top">
+                        <span>Creators</span>
+
+                        <div class="stat-icon blue">
+                            <i data-lucide="user-round"></i>
+                        </div>
+                    </div>
+
+                    <h2 id="creatorsTotal">0</h2>
+                    <p class="stat-description">Creative professionals</p>
+
+                </div>
+
+                <div class="admin-stat-card">
+
+                    <div class="admin-stat-top">
+                        <span>Active Users</span>
+
+                        <div class="stat-icon green">
+                            <i data-lucide="user-check"></i>
+                        </div>
+                    </div>
+
+                    <h2 id="activeTotal">0</h2>
+                    <p class="stat-description">Currently active accounts</p>
+
+                </div>
+
+                <div class="admin-stat-card">
+
+                    <div class="admin-stat-top">
+                        <span>Suspended</span>
+
+                        <div class="stat-icon orange">
+                            <i data-lucide="user-x"></i>
+                        </div>
+                    </div>
+
+                    <h2 id="suspendedTotal">0</h2>
+                    <p class="stat-description">Suspended accounts</p>
+
+                </div>
+
+            </div>
+
+            <!-- USERS SECTION -->
+            <div class="admin-section">
+
+                <div class="admin-section-header">
+
+                    <div>
+                        <h2>All Users</h2>
+                        <p>Search, filter and manage user accounts.</p>
+                    </div>
+
+                    <button class="admin-primary-button" id="exportUsers">
+                        <i data-lucide="download"></i>
+                        Export CSV
+                    </button>
+
+                </div>
+
+                <!-- FILTERS -->
+                <div class="users-toolbar">
+
+                    <div class="admin-search">
+
+                        <i data-lucide="search"></i>
+
+                        <input
+                            type="text"
+                            id="userSearch"
+                            placeholder="Search name or email..."
+                        >
+
+                    </div>
+
+                    <select id="roleFilter" class="admin-select">
+
+                        <option value="all">All Account Types</option>
+                        <option value="creator">Creator</option>
+                        <option value="client">Client</option>
+                        <option value="admin">Admin</option>
+
+                    </select>
+
+                    <select id="statusFilter" class="admin-select">
+
+                        <option value="all">All Statuses</option>
+                        <option value="active">Active</option>
+                        <option value="suspended">Suspended</option>
+                        <option value="pending">Pending</option>
+
+                    </select>
+
+                </div>
+
+                <!-- TABLE -->
+                <div class="admin-table-container">
+
+                    <table class="admin-table users-table">
+
+                        <thead>
+
+                            <tr>
+                                <th>User</th>
+                                <th>Account Type</th>
+                                <th>Status</th>
+                                <th>Joined</th>
+                                <th>Actions</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="usersTableBody">
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- PAGINATION -->
+                <div class="users-pagination">
+
+                    <span id="paginationInfo">Showing 0 users</span>
+
+                    <div class="pagination-buttons">
+
+                        <button id="previousPage" class="pagination-btn">
+                            <i data-lucide="chevron-left"></i>
+                        </button>
+
+                        <span id="currentPage">1</span>
+
+                        <button id="nextPage" class="pagination-btn">
+                            <i data-lucide="chevron-right"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="admin-footer">
+
+            <p>
+                © <span id="currentYear"></span>
+                Ethiopian Creative Hub.
+            </p>
+
+            <p>
+                Developed by <strong>Lijalem Tamire</strong>
+            </p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- MOBILE OVERLAY -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- USER DETAILS MODAL -->
+<div class="admin-modal-overlay" id="userModal">
+
+    <div class="admin-modal">
+
+        <div class="admin-modal-header">
+
+            <h2>User Details</h2>
+
+            <button class="modal-close" id="closeUserModal">
+                <i data-lucide="x"></i>
+            </button>
+
+        </div>
+
+        <div class="admin-modal-body" id="userModalContent">
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- EDIT USER MODAL -->
+<div class="admin-modal-overlay" id="editUserModal">
+
+    <div class="admin-modal">
+
+        <div class="admin-modal-header">
+
+            <h2>Edit User</h2>
+
+            <button class="modal-close" id="closeEditModal">
+                <i data-lucide="x"></i>
+            </button>
+
+        </div>
+
+        <div class="admin-modal-body">
+
+            <form id="editUserForm">
+
+                <input type="hidden" id="editUserId">
+
+                <div class="admin-form-group">
+
+                    <label for="editName">Full Name</label>
+
+                    <input
+                        type="text"
+                        id="editName"
+                        required
+                    >
+
+                </div>
+
+                <div class="admin-form-group">
+
+                    <label for="editEmail">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="editEmail"
+                        required
+                    >
+
+                </div>
+
+                <div class="admin-form-group">
+
+                    <label for="editRole">Account Type</label>
+
+                    <select id="editRole">
+
+                        <option value="creator">Creator</option>
+                        <option value="client">Client</option>
+                        <option value="admin">Admin</option>
+
+                    </select>
+
+                </div>
+
+                <div class="admin-form-group">
+
+                    <label for="editStatus">Account Status</label>
+
+                    <select id="editStatus">
+
+                        <option value="active">Active</option>
+                        <option value="suspended">Suspended</option>
+                        <option value="pending">Pending</option>
+
+                    </select>
+
+                </div>
+
+                <div class="admin-modal-actions">
+
+                    <button
+                        type="button"
+                        class="admin-secondary-button"
+                        id="cancelEdit"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="admin-primary-button"
+                    >
+                        Save Changes
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- TOAST -->
+<!-- TOAST -->
+<div class="admin-toast" id="adminToast"></div>
+
+<!-- ADMIN PAGE ACCESS VERIFICATION -->
+<script type="module" src="../js/admin-users.js"></script>
+<script type="module" src="../js/admin.js"></script>
+
+<script>
+    lucide.createIcons();
+
+    document.getElementById("currentYear").textContent =
+        new Date().getFullYear();
+</script>
+
+</body>
+</html>

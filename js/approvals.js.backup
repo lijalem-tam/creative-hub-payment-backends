@@ -1,0 +1,1360 @@
+﻿
+"use strict";
+
+/* =========================================
+   ETHIOPIAN CREATIVE HUB
+   FIREBASE CREATOR APPROVAL SYSTEM
+========================================= */
+
+import { app, auth, db } from "./firebase-config.js";
+
+import {
+    onAuthStateChanged,
+    signOut
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+import {
+    doc,
+    getDoc,
+    collection,
+    query,
+    orderBy,
+    getDocs
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+import {
+    getFunctions,
+    httpsCallable
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-functions.js";
+
+const functions = getFunctions(app, "africa-south1");
+
+const APPROVALS_PER_PAGE = 8;
+
+let applications = [];
+
+let approvalPage = 1;
+
+let isLoading = false;
+
+
+/* =========================================
+   INITIALIZATION
+========================================= */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    initializeApprovalSystem
+);
+
+
+async function initializeApprovalSystem() {
+
+    setupApprovalEvents();
+
+    setupApprovalSidebar();
+
+    onAuthStateChanged(auth, async (user) => {
+
+        if (!user) {
+
+            window.location.href = "../login.html";
+
+            return;
+
+        }
+
+        try {
+
+            await verifyAdminAccess(user);
+
+            await loadApplications();
+
+        } catch (error) {
+
+            console.error(error);
+
+            showApprovalToast(
+                error.message || "Admin access denied.",
+                "error"
+            );
+
+        }
+
+    });
+
+}
+
+
+/* =========================================
+   VERIFY ADMIN
+========================================= */
+
+async function verifyAdminAccess(user) {
+
+    const userDoc = await getDoc(doc(db, "users", user.uid));
+
+    if (!userDoc.exists()) {
+
+        throw new Error(
+            "Admin account does not exist."
+        );
+
+    }
+
+    const userData = userDoc.data();
+
+    if (userData.role !== "admin") {
+
+        window.location.href = "../dashboard.html";
+
+        throw new Error(
+            "You are not authorized to access this page."
+        );
+
+    }
+
+}
+
+
+/* =========================================
+   LOAD APPLICATIONS
+========================================= */
+
+async function loadApplications() {
+
+    if (isLoading) return;
+
+    isLoading = true;
+
+    const tbody = document.getElementById(
+        "approvalTableBody"
+    );
+
+    if (tbody) {
+
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="6" class="table-empty">
+                    Loading applications...
+                </td>
+            </tr>
+        `;
+
+    }
+
+    try {
+
+        const applicationsQuery = query(
+            collection(db, "applications"),
+            orderBy("submittedAt", "desc")
+        );
+
+        const snapshot = await getDocs(applicationsQuery);
+
+        applications = snapshot.docs.map(doc => {
+
+            return {
+                id: doc.id,
+                ...doc.data()
+            };
+
+        });
+
+        approvalPage = 1;
+
+        renderApplications();
+
+    } catch (error) {
+
+        console.error(
+            "Load applications error:",
+            error
+        );
+
+        if (tbody) {
+
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="6" class="table-empty">
+                        Failed to load applications.
+                    </td>
+                </tr>
+            `;
+
+        }
+
+        showApprovalToast(
+            "Failed to load applications.",
+            "error"
+        );
+
+    } finally {
+
+        isLoading = false;
+
+    }
+
+}
+
+
+/* =========================================
+   EVENTS
+========================================= */
+
+function setupApprovalEvents() {
+
+    safeEvent(
+        "approvalSearch",
+        "input",
+        () => {
+
+            approvalPage = 1;
+
+            renderApplications();
+
+        }
+    );
+
+
+    safeEvent(
+        "categoryFilter",
+        "change",
+        () => {
+
+            approvalPage = 1;
+
+            renderApplications();
+
+        }
+    );
+
+
+    safeEvent(
+        "approvalFilter",
+        "change",
+        () => {
+
+            approvalPage = 1;
+
+            renderApplications();
+
+        }
+    );
+
+
+    safeEvent(
+        "approvalPrev",
+        "click",
+        () => {
+
+            if (approvalPage > 1) {
+
+                approvalPage--;
+
+                renderApplications();
+
+            }
+
+        }
+    );
+
+
+    safeEvent(
+        "approvalNext",
+        "click",
+        () => {
+
+            if (
+                approvalPage <
+                approvalTotalPages()
+            ) {
+
+                approvalPage++;
+
+                renderApplications();
+
+            }
+
+        }
+    );
+
+
+    safeEvent(
+        "approvalTableBody",
+        "click",
+        (event) => {
+
+            const button = event.target.closest(
+                "[data-action]"
+            );
+
+            if (!button) return;
+
+            const id = button.dataset.id;
+
+            const action = button.dataset.action;
+
+            if (action === "view") {
+                viewApplication(id);
+            }
+
+            if (action === "approve") {
+                approveApplication(id);
+            }
+
+            if (action === "reject") {
+                openRejectionModal(id);
+            }
+
+        }
+    );
+
+
+    safeEvent(
+        "rejectionForm",
+        "submit",
+        submitRejection
+    );
+
+
+    safeEvent(
+        "closeApplicationModal",
+        "click",
+        () => closeApprovalModal(
+            "applicationModal"
+        )
+    );
+
+
+    safeEvent(
+        "closeRejectionModal",
+        "click",
+        () => closeApprovalModal(
+            "rejectionModal"
+        )
+    );
+
+
+    safeEvent(
+        "cancelRejection",
+        "click",
+        () => closeApprovalModal(
+            "rejectionModal"
+        )
+    );
+
+
+    safeEvent(
+        "adminLogout",
+        "click",
+        async () => {
+
+            if (
+                confirm(
+                    "Are you sure you want to logout?"
+                )
+            ) {
+
+                await signOut(auth);
+
+                window.location.href =
+                    "../login.html";
+
+            }
+
+        }
+    );
+
+
+    safeEvent(
+        "notificationBtn",
+        "click",
+        () => {
+
+            showApprovalToast(
+                "No new notifications."
+            );
+
+        }
+    );
+
+
+    document.querySelectorAll(
+        ".admin-modal-overlay"
+    ).forEach(modal => {
+
+        modal.addEventListener(
+            "click",
+            event => {
+
+                if (event.target === modal) {
+
+                    modal.classList.remove(
+                        "active"
+                    );
+
+                }
+
+            }
+        );
+
+    });
+
+}
+
+
+/* =========================================
+   SAFE EVENT LISTENER
+========================================= */
+
+function safeEvent(
+    elementId,
+    eventName,
+    callback
+) {
+
+    const element = document.getElementById(
+        elementId
+    );
+
+    if (element) {
+
+        element.addEventListener(
+            eventName,
+            callback
+        );
+
+    } else {
+
+        console.warn(
+            `Element not found: ${elementId}`
+        );
+
+    }
+
+}
+
+
+/* =========================================
+   FILTER APPLICATIONS
+========================================= */
+
+function filteredApplications() {
+
+    const searchElement =
+        document.getElementById(
+            "approvalSearch"
+        );
+
+    const categoryElement =
+        document.getElementById(
+            "categoryFilter"
+        );
+
+    const statusElement =
+        document.getElementById(
+            "approvalFilter"
+        );
+
+    const search = searchElement
+        ? searchElement.value
+            .toLowerCase()
+            .trim()
+        : "";
+
+    const category = categoryElement
+        ? categoryElement.value
+        : "all";
+
+    const status = statusElement
+        ? statusElement.value
+        : "all";
+
+
+    return applications.filter(app => {
+
+        const name = String(
+            app.name || ""
+        ).toLowerCase();
+
+        const email = String(
+            app.email || ""
+        ).toLowerCase();
+
+        const matchesSearch =
+            name.includes(search) ||
+            email.includes(search);
+
+        const matchesCategory =
+            category === "all" ||
+            app.category === category;
+
+        const matchesStatus =
+            status === "all" ||
+            (app.status || "pending") === status;
+
+        return (
+            matchesSearch &&
+            matchesCategory &&
+            matchesStatus
+        );
+
+    });
+
+}
+
+
+/* =========================================
+   RENDER TABLE
+========================================= */
+
+function renderApplications() {
+
+    const tbody = document.getElementById(
+        "approvalTableBody"
+    );
+
+    if (!tbody) return;
+
+    const filtered = filteredApplications();
+
+    const totalPages = approvalTotalPages();
+
+    if (approvalPage > totalPages) {
+        approvalPage = totalPages;
+    }
+
+    const start =
+        (approvalPage - 1) *
+        APPROVALS_PER_PAGE;
+
+    const visible = filtered.slice(
+        start,
+        start + APPROVALS_PER_PAGE
+    );
+
+
+    if (!visible.length) {
+
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="6" class="table-empty">
+                    No applications found.
+                </td>
+            </tr>
+        `;
+
+    } else {
+
+        tbody.innerHTML = visible.map(app => {
+
+            const status =
+                app.status || "pending";
+
+            return `
+                <tr>
+
+                    <td>
+                        <div class="user-table-profile">
+
+                            <div class="user-table-avatar">
+                                ${initials(app.name)}
+                            </div>
+
+                            <div class="user-table-info">
+
+                                <strong>
+                                    ${safe(app.name)}
+                                </strong>
+
+                                <span>
+                                    ${safe(app.email)}
+                                </span>
+
+                            </div>
+
+                        </div>
+                    </td>
+
+                    <td>
+                        ${safe(app.category)}
+                    </td>
+
+                    <td>
+                        ${safe(app.location)}
+                    </td>
+
+                    <td>
+                        ${formatApprovalDate(
+                            app.submittedAt
+                        )}
+                    </td>
+
+                    <td>
+                        <span class="status-badge status-${safe(status)}">
+                            ${safe(status)}
+                        </span>
+                    </td>
+
+                    <td>
+
+                        <div class="user-actions">
+
+                            <button
+                                class="user-action-btn"
+                                data-action="view"
+                                data-id="${safe(app.id)}"
+                                title="View Application"
+                            >
+                                <i data-lucide="eye"></i>
+                            </button>
+
+                            ${
+                                status === "pending"
+                                ? `
+                                    <button
+                                        class="user-action-btn"
+                                        data-action="approve"
+                                        data-id="${safe(app.id)}"
+                                        title="Approve"
+                                    >
+                                        <i data-lucide="check"></i>
+                                    </button>
+
+                                    <button
+                                        class="user-action-btn delete"
+                                        data-action="reject"
+                                        data-id="${safe(app.id)}"
+                                        title="Reject"
+                                    >
+                                        <i data-lucide="x"></i>
+                                    </button>
+                                `
+                                : ""
+                            }
+
+                        </div>
+
+                    </td>
+
+                </tr>
+            `;
+
+        }).join("");
+
+    }
+
+    updateApprovalPagination(
+        filtered.length
+    );
+
+    updateApprovalStatistics();
+
+    updateApprovalIcons();
+
+}
+
+
+/* =========================================
+   VIEW APPLICATION
+========================================= */
+
+function viewApplication(id) {
+
+    const app = applications.find(
+        item => item.id === id
+    );
+
+    if (!app) return;
+
+    const details = document.getElementById(
+        "applicationDetails"
+    );
+
+    if (!details) return;
+
+
+    details.innerHTML = `
+
+        <div class="user-details-grid">
+
+            <div class="user-detail-item">
+                <span>Creator Name</span>
+                <strong>${safe(app.name)}</strong>
+            </div>
+
+            <div class="user-detail-item">
+                <span>Application ID</span>
+                <strong>${safe(app.id)}</strong>
+            </div>
+
+            <div class="user-detail-item">
+                <span>Email</span>
+                <strong>${safe(app.email)}</strong>
+            </div>
+
+            <div class="user-detail-item">
+                <span>Category</span>
+                <strong>${safe(app.category)}</strong>
+            </div>
+
+            <div class="user-detail-item">
+                <span>Location</span>
+                <strong>${safe(app.location)}</strong>
+            </div>
+
+            <div class="user-detail-item">
+                <span>Submitted</span>
+                <strong>
+                    ${formatApprovalDate(
+                        app.submittedAt
+                    )}
+                </strong>
+            </div>
+
+            <div class="user-detail-item">
+                <span>Payment Status</span>
+                <strong>
+                    ${safe(app.paymentStatus || "unknown")}
+                </strong>
+            </div>
+
+            <div class="user-detail-item">
+                <span>Plan</span>
+                <strong>
+                    ${safe(app.plan || "free")}
+                </strong>
+            </div>
+
+        </div>
+
+        <div class="admin-form-group">
+
+            <label>Creator Bio</label>
+
+            <p>
+                ${safe(
+                    app.bio ||
+                    "No biography provided."
+                )}
+            </p>
+
+        </div>
+
+        <div class="admin-form-group">
+
+            <label>Portfolio Link</label>
+
+            <a
+                href="${safeURL(app.portfolio)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="admin-text-link"
+            >
+                View Portfolio
+                <i data-lucide="external-link"></i>
+            </a>
+
+        </div>
+
+        <div class="admin-form-group">
+
+            <label>Instagram</label>
+
+            ${
+                app.instagram
+                ? `
+                    <a
+                        href="${safeURL(app.instagram)}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="admin-text-link"
+                    >
+                        Visit Instagram
+                    </a>
+                `
+                : "<p>Not provided.</p>"
+            }
+
+        </div>
+
+        ${
+            app.rejectionReason
+            ? `
+                <div class="admin-form-group">
+
+                    <label>Rejection Reason</label>
+
+                    <p>
+                        ${safe(app.rejectionReason)}
+                    </p>
+
+                </div>
+            `
+            : ""
+        }
+
+        <div class="admin-modal-actions">
+
+            ${
+                app.status === "pending"
+                ? `
+                    <button
+                        class="admin-secondary-button"
+                        onclick="openRejectionModal('${safe(app.id)}')"
+                    >
+                        Reject
+                    </button>
+
+                    <button
+                        class="admin-primary-button"
+                        onclick="approveApplication('${safe(app.id)}')"
+                    >
+                        Approve Creator
+                    </button>
+                `
+                : ""
+            }
+
+        </div>
+
+    `;
+
+    openApprovalModal(
+        "applicationModal"
+    );
+
+    updateApprovalIcons();
+
+}
+
+
+/* =========================================
+   APPROVE APPLICATION
+========================================= */
+
+async function approveApplication(id) {
+
+    const app = applications.find(
+        item => item.id === id
+    );
+
+    if (!app) return;
+
+    if (app.status !== "pending") {
+
+        showApprovalToast(
+            "Application already reviewed.",
+            "error"
+        );
+
+        return;
+
+    }
+
+    if (
+        app.paymentStatus !== "successful"
+    ) {
+
+        showApprovalToast(
+            "Payment must be completed before approval.",
+            "error"
+        );
+
+        return;
+
+    }
+
+    const confirmed = confirm(
+        `Approve ${app.name} as a verified creator?`
+    );
+
+    if (!confirmed) return;
+
+    try {
+
+        showApprovalToast(
+            "Approving creator...",
+            "info"
+        );
+
+        const approveFunction = httpsCallable(
+            functions,
+            "approvePortfolio"
+        );
+
+        const result = await approveFunction({
+            applicationId: id
+        });
+
+        showApprovalToast(
+            result.data.message ||
+            "Creator approved successfully.",
+            "success"
+        );
+
+        closeApprovalModal(
+            "applicationModal"
+        );
+
+        await loadApplications();
+
+    } catch (error) {
+
+        console.error(
+            "Approval error:",
+            error
+        );
+
+        showApprovalToast(
+            error.message ||
+            "Failed to approve creator.",
+            "error"
+        );
+
+    }
+
+}
+
+
+/* =========================================
+   REJECTION MODAL
+========================================= */
+
+function openRejectionModal(id) {
+
+    const app = applications.find(
+        item => item.id === id
+    );
+
+    if (!app) return;
+
+    const idInput = document.getElementById(
+        "rejectionUserId"
+    );
+
+    const reasonInput = document.getElementById(
+        "rejectionReason"
+    );
+
+    if (idInput) {
+        idInput.value = id;
+    }
+
+    if (reasonInput) {
+        reasonInput.value = "";
+    }
+
+    closeApprovalModal(
+        "applicationModal"
+    );
+
+    openApprovalModal(
+        "rejectionModal"
+    );
+
+}
+
+
+/* =========================================
+   SUBMIT REJECTION
+========================================= */
+
+async function submitRejection(event) {
+
+    event.preventDefault();
+
+    const idInput = document.getElementById(
+        "rejectionUserId"
+    );
+
+    const reasonInput = document.getElementById(
+        "rejectionReason"
+    );
+
+    if (!idInput || !reasonInput) {
+        return;
+    }
+
+    const id = idInput.value;
+
+    const reason = reasonInput.value.trim();
+
+    if (!reason) {
+
+        showApprovalToast(
+            "Please provide a rejection reason.",
+            "error"
+        );
+
+        return;
+
+    }
+
+    try {
+
+        const rejectFunction = httpsCallable(
+            functions,
+            "rejectPortfolio"
+        );
+
+        const result = await rejectFunction({
+            applicationId: id,
+            reason: reason
+        });
+
+        showApprovalToast(
+            result.data.message ||
+            "Application rejected.",
+            "success"
+        );
+
+        closeApprovalModal(
+            "rejectionModal"
+        );
+
+        await loadApplications();
+
+    } catch (error) {
+
+        console.error(
+            "Rejection error:",
+            error
+        );
+
+        showApprovalToast(
+            error.message ||
+            "Failed to reject application.",
+            "error"
+        );
+
+    }
+
+}
+
+
+/* =========================================
+   STATISTICS
+========================================= */
+
+function updateApprovalStatistics() {
+
+    const pending = applications.filter(
+        app => app.status === "pending"
+    ).length;
+
+    const approved = applications.filter(
+        app => app.status === "approved"
+    ).length;
+
+    const rejected = applications.filter(
+        app => app.status === "rejected"
+    ).length;
+
+    const stats = {
+
+        pendingCount: pending,
+
+        approvedCount: approved,
+
+        rejectedCount: rejected,
+
+        totalApplications: applications.length,
+
+        pendingBadge: pending
+
+    };
+
+    Object.entries(stats).forEach(
+        ([id, value]) => {
+
+            const element =
+                document.getElementById(id);
+
+            if (element) {
+                element.textContent = value;
+            }
+
+        }
+    );
+
+}
+
+
+/* =========================================
+   PAGINATION
+========================================= */
+
+function approvalTotalPages() {
+
+    return Math.max(
+        1,
+        Math.ceil(
+            filteredApplications().length /
+            APPROVALS_PER_PAGE
+        )
+    );
+
+}
+
+
+function updateApprovalPagination(total) {
+
+    const start = total === 0
+        ? 0
+        : (approvalPage - 1) *
+            APPROVALS_PER_PAGE + 1;
+
+    const end = Math.min(
+        approvalPage *
+        APPROVALS_PER_PAGE,
+        total
+    );
+
+    const info = document.getElementById(
+        "approvalPaginationInfo"
+    );
+
+    const page = document.getElementById(
+        "approvalPage"
+    );
+
+    const prev = document.getElementById(
+        "approvalPrev"
+    );
+
+    const next = document.getElementById(
+        "approvalNext"
+    );
+
+    if (info) {
+        info.textContent =
+            `Showing ${start}-${end} of ${total} applications`;
+    }
+
+    if (page) {
+        page.textContent =
+            `${approvalPage} / ${approvalTotalPages()}`;
+    }
+
+    if (prev) {
+        prev.disabled = approvalPage <= 1;
+    }
+
+    if (next) {
+        next.disabled =
+            approvalPage >= approvalTotalPages();
+    }
+
+}
+
+
+/* =========================================
+   HELPERS
+========================================= */
+
+function initials(name) {
+
+    return String(name || "Creator")
+        .trim()
+        .split(/\s+/)
+        .slice(0, 2)
+        .map(word => word[0])
+        .join("")
+        .toUpperCase();
+
+}
+
+
+function formatApprovalDate(date) {
+
+    if (!date) return "N/A";
+
+    let parsed;
+
+    if (date.toDate) {
+        parsed = date.toDate();
+    } else {
+        parsed = new Date(date);
+    }
+
+    if (isNaN(parsed.getTime())) {
+        return "N/A";
+    }
+
+    return parsed.toLocaleDateString(
+        "en-US",
+        {
+            year: "numeric",
+            month: "short",
+            day: "numeric"
+        }
+    );
+
+}
+
+
+function safe(value) {
+
+    return String(value ?? "")
+
+        .replace(/&/g, "&amp;")
+
+        .replace(/</g, "&lt;")
+
+        .replace(/>/g, "&gt;")
+
+        .replace(/"/g, "&quot;")
+
+        .replace(/'/g, "&#039;");
+
+}
+
+
+function safeURL(value) {
+
+    try {
+
+        const url = new URL(value);
+
+        if (
+            url.protocol === "https:" ||
+            url.protocol === "http:"
+        ) {
+
+            return url.href;
+
+        }
+
+    } catch {}
+
+    return "#";
+
+}
+
+
+function openApprovalModal(id) {
+
+    const modal = document.getElementById(id);
+
+    if (modal) {
+        modal.classList.add("active");
+    }
+
+}
+
+
+function closeApprovalModal(id) {
+
+    const modal = document.getElementById(id);
+
+    if (modal) {
+        modal.classList.remove("active");
+    }
+
+}
+
+
+function showApprovalToast(
+    message,
+    type = "success"
+) {
+
+    let toast = document.getElementById(
+        "adminToast"
+    );
+
+    if (!toast) {
+
+        toast = document.createElement("div");
+
+        toast.id = "adminToast";
+
+        toast.className = "admin-toast";
+
+        document.body.appendChild(toast);
+
+    }
+
+    toast.textContent = message;
+
+    toast.className =
+        `admin-toast toast-${type} show`;
+
+    setTimeout(() => {
+
+        toast.classList.remove("show");
+
+    }, 3500);
+
+}
+
+
+function updateApprovalIcons() {
+
+    if (window.lucide) {
+        lucide.createIcons();
+    }
+
+}
+
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+function setupApprovalSidebar() {
+
+    const sidebar = document.getElementById(
+        "adminSidebar"
+    );
+
+    const toggle = document.getElementById(
+        "sidebarToggle"
+    );
+
+    const overlay = document.getElementById(
+        "sidebarOverlay"
+    );
+
+    if (!sidebar || !toggle || !overlay) {
+        return;
+    }
+
+    toggle.addEventListener(
+        "click",
+        () => {
+
+            sidebar.classList.toggle("open");
+
+            overlay.classList.toggle("active");
+
+        }
+    );
+
+    overlay.addEventListener(
+        "click",
+        () => {
+
+            sidebar.classList.remove("open");
+
+            overlay.classList.remove("active");
+
+        }
+    );
+
+}
+
+
+
+
+
+
+
+
+
+
+// Expose functions used by inline HTML onclick handlers
+window.openRejectionModal = openRejectionModal;
+window.approveApplication = approveApplication;

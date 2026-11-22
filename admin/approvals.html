@@ -1,0 +1,406 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Creator Approvals | Ethiopian Creative Hub</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="admin-body">
+
+<div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar" id="adminSidebar">
+
+        <div class="admin-brand">
+            <div class="brand-icon">EC</div>
+
+            <div class="brand-text">
+                <h2>Creative Hub</h2>
+                <span>Administration</span>
+            </div>
+        </div>
+
+        <div class="admin-profile">
+            <div class="admin-avatar">A</div>
+
+            <div>
+                <h4>Administrator</h4>
+                <span>Super Admin</span>
+            </div>
+        </div>
+
+        <nav class="admin-navigation">
+
+            <span class="nav-label">MAIN MENU</span>
+
+            <a href="dashboard.html" class="admin-nav-link">
+                <i data-lucide="layout-dashboard"></i>
+                Dashboard
+            </a>
+
+            <a href="users.html" class="admin-nav-link">
+                <i data-lucide="users"></i>
+                Users
+            </a>
+
+            <a href="approvals.html" class="admin-nav-link active">
+                <i data-lucide="badge-check"></i>
+                Approvals
+                <span class="nav-badge" id="pendingBadge">0</span>
+            </a>
+
+            <span class="nav-label">MANAGEMENT</span>
+
+            <a href="payments.html" class="admin-nav-link">
+                <i data-lucide="wallet"></i>
+                Payments
+            </a>
+
+            <a href="subscriptions.html" class="admin-nav-link">
+                <i data-lucide="credit-card"></i>
+                Subscriptions
+            </a>
+
+            <span class="nav-label">WEBSITE</span>
+
+            <a href="../index.html" class="admin-nav-link">
+                <i data-lucide="globe"></i>
+                View Website
+            </a>
+
+        </nav>
+
+        <div class="admin-sidebar-bottom">
+
+            <button class="admin-nav-link" id="adminLogout">
+                <i data-lucide="log-out"></i>
+                Logout
+            </button>
+
+            <div class="admin-sidebar-footer">
+                <p>Developed by</p>
+                <strong>Lijalem Tamire</strong>
+                <span>Creative Hub</span>
+            </div>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN -->
+    <main class="admin-main">
+
+        <header class="admin-topbar">
+
+            <div class="topbar-left">
+
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i data-lucide="menu"></i>
+                </button>
+
+                <div>
+                    <h1>Creator Approvals</h1>
+                    <p>Review and verify creator applications.</p>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <button class="admin-icon-button" id="notificationBtn">
+                    <i data-lucide="bell"></i>
+                </button>
+
+                <div class="topbar-admin">
+                    <div class="admin-avatar small">A</div>
+
+                    <div class="topbar-admin-info">
+                        <strong>Administrator</strong>
+                        <span>Admin Account</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+        <section class="admin-content">
+
+            <!-- STATISTICS -->
+            <div class="admin-stats-grid">
+
+                <div class="admin-stat-card">
+
+                    <div class="admin-stat-top">
+                        <span>Pending</span>
+                        <div class="stat-icon orange">
+                            <i data-lucide="clock"></i>
+                        </div>
+                    </div>
+
+                    <h2 id="pendingCount">0</h2>
+                    <p class="stat-description">Awaiting review</p>
+
+                </div>
+
+                <div class="admin-stat-card">
+
+                    <div class="admin-stat-top">
+                        <span>Approved</span>
+                        <div class="stat-icon green">
+                            <i data-lucide="badge-check"></i>
+                        </div>
+                    </div>
+
+                    <h2 id="approvedCount">0</h2>
+                    <p class="stat-description">Verified creators</p>
+
+                </div>
+
+                <div class="admin-stat-card">
+
+                    <div class="admin-stat-top">
+                        <span>Rejected</span>
+                        <div class="stat-icon orange">
+                            <i data-lucide="x-circle"></i>
+                        </div>
+                    </div>
+
+                    <h2 id="rejectedCount">0</h2>
+                    <p class="stat-description">Rejected applications</p>
+
+                </div>
+
+                <div class="admin-stat-card">
+
+                    <div class="admin-stat-top">
+                        <span>Total Applications</span>
+                        <div class="stat-icon purple">
+                            <i data-lucide="file-text"></i>
+                        </div>
+                    </div>
+
+                    <h2 id="totalApplications">0</h2>
+                    <p class="stat-description">All submitted applications</p>
+
+                </div>
+
+            </div>
+
+            <!-- APPLICATIONS -->
+            <div class="admin-section">
+
+                <div class="admin-section-header">
+
+                    <div>
+                        <h2>Creator Applications</h2>
+                        <p>Review creator profiles before verification.</p>
+                    </div>
+
+                </div>
+
+                <!-- FILTERS -->
+                <div class="users-toolbar">
+
+                    <div class="admin-search">
+
+                        <i data-lucide="search"></i>
+
+                        <input
+                            type="text"
+                            id="approvalSearch"
+                            placeholder="Search creator..."
+                        >
+
+                    </div>
+
+                    <select id="categoryFilter" class="admin-select">
+
+                        <option value="all">All Categories</option>
+                        <option value="Video Editor">Video Editor</option>
+                        <option value="Graphic Designer">Graphic Designer</option>
+                        <option value="Photographer">Photographer</option>
+                        <option value="Web Developer">Web Developer</option>
+                        <option value="Content Creator">Content Creator</option>
+
+                    </select>
+
+                    <select id="approvalFilter" class="admin-select">
+
+                        <option value="all">All Statuses</option>
+                        <option value="pending">Pending</option>
+                        <option value="approved">Approved</option>
+                        <option value="rejected">Rejected</option>
+
+                    </select>
+
+                </div>
+
+                <!-- TABLE -->
+                <div class="admin-table-container">
+
+                    <table class="admin-table">
+
+                        <thead>
+
+                            <tr>
+                                <th>Creator</th>
+                                <th>Category</th>
+                                <th>Location</th>
+                                <th>Submitted</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="approvalTableBody"></tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="users-pagination">
+
+                    <span id="approvalPaginationInfo"></span>
+
+                    <div class="pagination-buttons">
+
+                        <button class="pagination-btn" id="approvalPrev">
+                            <i data-lucide="chevron-left"></i>
+                        </button>
+
+                        <span id="approvalPage">1</span>
+
+                        <button class="pagination-btn" id="approvalNext">
+                            <i data-lucide="chevron-right"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer class="admin-footer">
+            <p>Â© <span id="currentYear"></span> Ethiopian Creative Hub</p>
+            <p>Developed by <strong>Lijalem Tamire</strong></p>
+        </footer>
+
+    </main>
+
+</div>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- APPLICATION DETAILS MODAL -->
+<div class="admin-modal-overlay" id="applicationModal">
+
+    <div class="admin-modal">
+
+        <div class="admin-modal-header">
+
+            <h2>Creator Application</h2>
+
+            <button class="modal-close" id="closeApplicationModal">
+                <i data-lucide="x"></i>
+            </button>
+
+        </div>
+
+        <div class="admin-modal-body" id="applicationDetails"></div>
+
+    </div>
+
+</div>
+
+<!-- REJECTION MODAL -->
+<div class="admin-modal-overlay" id="rejectionModal">
+
+    <div class="admin-modal">
+
+        <div class="admin-modal-header">
+
+            <h2>Reject Application</h2>
+
+            <button class="modal-close" id="closeRejectionModal">
+                <i data-lucide="x"></i>
+            </button>
+
+        </div>
+
+        <div class="admin-modal-body">
+
+            <form id="rejectionForm">
+
+                <input type="hidden" id="rejectionUserId">
+
+                <div class="admin-form-group">
+
+                    <label for="rejectionReason">
+                        Rejection Reason
+                    </label>
+
+                    <textarea
+                        id="rejectionReason"
+                        rows="5"
+                        required
+                        placeholder="Explain why this application is rejected..."
+                    ></textarea>
+
+                </div>
+
+                <div class="admin-modal-actions">
+
+                    <button
+                        type="button"
+                        class="admin-secondary-button"
+                        id="cancelRejection"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="admin-primary-button"
+                    >
+                        Reject Application
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<<div class="admin-toast" id="adminToast"></div>
+
+<script type="module" src="../js/approvals.js"></script>
+<script type="module" src="../js/admin.js"></script>
+
+<script>
+    lucide.createIcons();
+
+    document.getElementById("currentYear").textContent =
+        new Date().getFullYear();
+</script>
+
+</body>
+</html>

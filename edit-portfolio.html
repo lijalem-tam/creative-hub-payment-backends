@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edit Creator Profile | Ethiopian Creative Hub</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body>
+<main class="auth-layout">
+
+  <a href="dashboard.html" class="brand">
+    <span class="brand-mark">E</span>
+    Ethiopian Creative Hub
+  </a>
+
+  <form id="edit-form" class="auth-card">
+
+    <span class="eyebrow">YOUR CREATOR ACCOUNT</span>
+    <h1>Edit Profile</h1>
+
+    <label for="name">Full Name</label>
+    <input id="name" name="name" required minlength="2">
+
+    <label for="phone">Phone Number</label>
+    <input id="phone" name="phone" type="tel">
+
+    <label for="location">Location</label>
+    <input id="location" name="location" placeholder="Addis Ababa">
+
+    <label for="category">Main Creative Category</label>
+    <select id="category" name="category">
+      <option value="">Select category</option>
+      <option value="Video Editing">Video Editing</option>
+      <option value="Graphic Design">Graphic Design</option>
+      <option value="Photography">Photography</option>
+      <option value="Motion Graphics">Motion Graphics</option>
+      <option value="UI/UX Design">UI/UX Design</option>
+      <option value="Web Development">Web Development</option>
+      <option value="Digital Marketing">Digital Marketing</option>
+      <option value="Content Creation">Content Creation</option>
+      <option value="Other">Other</option>
+    </select>
+
+    <label for="bio">Professional Bio</label>
+    <textarea id="bio" name="bio" rows="5" maxlength="1000"></textarea>
+
+    <button class="btn btn-primary full"
+            type="submit"
+            id="save-profile">
+      Save Changes
+    </button>
+
+    <p id="edit-message" class="form-message" role="status"></p>
+
+    <a href="dashboard.html">Back to Dashboard</a>
+
+  </form>
+</main>
+
+<script type="module">
+import { auth, db } from "./js/firebase-config.js";
+
+import {
+  onAuthStateChanged,
+  updateProfile
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+import {
+  doc,
+  getDoc,
+  updateDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+const editForm = document.getElementById("edit-form");
+const editMessage = document.getElementById("edit-message");
+const saveButton = document.getElementById("save-profile");
+
+let currentUser = null;
+
+function showMessage(message, type = "") {
+  editMessage.textContent = message;
+  editMessage.className = "form-message " + type;
+}
+
+onAuthStateChanged(auth, async (user) => {
+
+  if (!user) {
+    location.replace("login.html");
+    return;
+  }
+
+  currentUser = user;
+
+  try {
+    const userRef = doc(db, "users", user.uid);
+    const userSnapshot = await getDoc(userRef);
+
+    if (!userSnapshot.exists()) {
+      throw new Error("Account profile not found.");
+    }
+
+    const data = userSnapshot.data();
+
+    if (data.role !== "creator") {
+      throw new Error("Only Creator accounts can edit this profile.");
+    }
+
+    ["name", "phone", "location", "category", "bio"].forEach(key => {
+      editForm.elements[key].value = data[key] || "";
+    });
+
+  } catch (error) {
+    showMessage(error.message, "error");
+  }
+});
+
+editForm.addEventListener("submit", async (event) => {
+
+  event.preventDefault();
+
+  if (!currentUser) {
+    showMessage("Please login first.", "error");
+    return;
+  }
+
+  saveButton.disabled = true;
+  saveButton.textContent = "Saving...";
+
+  try {
+
+    const values = Object.fromEntries(
+      new FormData(editForm).entries()
+    );
+
+    const updates = {
+      name: String(values.name || "").trim(),
+      phone: String(values.phone || "").trim(),
+      location: String(values.location || "").trim(),
+      category: String(values.category || ""),
+      bio: String(values.bio || "").trim(),
+      updatedAt: serverTimestamp()
+    };
+
+    if (updates.name.length < 2) {
+      throw new Error("Please enter your full name.");
+    }
+
+    // Update only the currently logged-in user's document.
+    const userRef = doc(db, "users", currentUser.uid);
+
+    await updateDoc(userRef, updates);
+
+    // Update Firebase Authentication display name.
+    await updateProfile(currentUser, {
+      displayName: updates.name
+    });
+
+    showMessage(
+      "Your account profile has been updated successfully.",
+      "success"
+    );
+
+  } catch (error) {
+
+    console.error("Profile update error:", error);
+
+    showMessage(
+      error.message || "Unable to update profile.",
+      "error"
+    );
+
+  } finally {
+
+    saveButton.disabled = false;
+    saveButton.textContent = "Save Changes";
+
+  }
+});
+</script>
+
+</body>
+</html>

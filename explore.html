@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Explore Creators | Ethiopian Creative Hub</title>
+  <meta name="description" content="Discover verified Ethiopian creative professionals, explore their skills and view their portfolios.">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/explore.css">
+</head>
+
+<body class="explore-page">
+
+  <!-- HEADER -->
+  <header class="explore-header">
+    <a href="index.html" class="explore-brand">
+      <span class="brand-mark">E</span>
+      <span>Ethiopian Creative Hub</span>
+    </a>
+
+    <button class="mobile-menu-toggle" id="mobile-menu-toggle"
+      type="button" aria-label="Open navigation" aria-expanded="false">
+      ☰
+    </button>
+
+    <nav class="explore-nav" id="explore-nav">
+      <a href="index.html">Home</a>
+      <a href="explore.html" class="active">Explore Creators</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="login.html" class="nav-login">Login</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="explore-hero">
+      <div class="hero-content">
+        <span class="hero-label">ETHIOPIAN CREATIVE COMMUNITY</span>
+
+        <h1>
+          Discover Ethiopia's
+          <span>Creative Talent</span>
+        </h1>
+
+        <p>
+          Connect with talented video editors, designers, photographers,
+          developers and creative professionals across Ethiopia.
+        </p>
+
+        <a href="#creators-section" class="hero-button">
+          Explore Creators <span>→</span>
+        </a>
+      </div>
+
+      <div class="hero-decoration">
+        <div class="decoration-card decoration-one">
+          <span>🎬</span>
+          <strong>Video Editors</strong>
+          <small>Creative storytelling</small>
+        </div>
+
+        <div class="decoration-card decoration-two">
+          <span>🎨</span>
+          <strong>Graphic Designers</strong>
+          <small>Visual creativity</small>
+        </div>
+
+        <div class="decoration-card decoration-three">
+          <span>💻</span>
+          <strong>Developers</strong>
+          <small>Digital innovation</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- CREATOR SECTION -->
+    <section class="explore-section" id="creators-section">
+
+      <div class="explore-section-heading">
+        <div>
+          <span class="eyebrow">MEET THE COMMUNITY</span>
+          <h2>Explore Creative Professionals</h2>
+          <p>Find the right talent for your next project.</p>
+        </div>
+
+        <a href="register.html" class="join-creator-link">
+          Join as a Creator <span>→</span>
+        </a>
+      </div>
+
+      <!-- FILTERS -->
+      <div class="explore-toolbar">
+
+        <div class="creator-search">
+          <span>⌕</span>
+          <input
+            type="search"
+            id="creator-search"
+            placeholder="Search name, skill or location..."
+            aria-label="Search creators">
+        </div>
+
+        <select id="category-filter" aria-label="Filter by category">
+          <option value="">All Categories</option>
+          <option value="Video Editing">Video Editing</option>
+          <option value="Graphic Design">Graphic Design</option>
+          <option value="Photography">Photography</option>
+          <option value="Motion Graphics">Motion Graphics</option>
+          <option value="UI/UX Design">UI/UX Design</option>
+          <option value="Web Development">Web Development</option>
+          <option value="Digital Marketing">Digital Marketing</option>
+          <option value="Content Creation">Content Creation</option>
+        </select>
+
+      </div>
+
+      <div class="results-heading">
+        <p id="explore-message" role="status" aria-live="polite">
+          Loading creators...
+        </p>
+      </div>
+
+      <!-- CREATOR CARDS -->
+      <div id="creator-grid" class="creator-grid"></div>
+
+      <!-- EMPTY STATE -->
+      <div id="empty-state" class="explore-empty" hidden>
+        <div class="empty-icon">🔎</div>
+        <h3>No creators found</h3>
+        <p>Try another name, skill or category.</p>
+        <button type="button" id="clear-filters" class="clear-filter-btn">
+          Clear Filters
+        </button>
+      </div>
+
+    </section>
+
+    <!-- CTA -->
+    <section class="creator-cta">
+      <div>
+        <span>ARE YOU A CREATIVE PROFESSIONAL?</span>
+        <h2>Showcase Your Creativity to Ethiopia</h2>
+        <p>Create your portfolio and connect with potential clients.</p>
+      </div>
+
+      <a href="register.html">Create Your Account →</a>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="explore-footer">
+    <a href="index.html" class="footer-brand">
+      <span class="brand-mark">E</span>
+      Ethiopian Creative Hub
+    </a>
+
+    <p>Connecting Ethiopian creativity with opportunity.</p>
+
+    <div class="footer-bottom">
+      © 2026 Ethiopian Creative Hub.
+      <span>Developed by Lijalem Tamire</span>
+    </div>
+  </footer>
+
+  <!-- FIREBASE MODULAR SDK -->
+  <script type="module" src="js/explore.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Payments | Ethiopian Creative Hub</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+
+<body class="admin-body">
+
+<div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar" id="adminSidebar">
+
+        <div class="admin-brand">
+
+            <div class="brand-icon">EC</div>
+
+            <div class="brand-text">
+                <h2>Creative Hub</h2>
+                <span>Administration</span>
+            </div>
+
+        </div>
+
+        <div class="admin-profile">
+
+            <div class="admin-avatar">A</div>
+
+            <div>
+                <h4>Administrator</h4>
+                <span>Super Admin</span>
+            </div>
+
+        </div>
+
+        <nav class="admin-navigation">
+
+            <span class="nav-label">MAIN MENU</span>
+
+            <a href="dashboard.html" class="admin-nav-link">
+                <i data-lucide="layout-dashboard"></i>
+                Dashboard
+            </a>
+
+            <a href="users.html" class="admin-nav-link">
+                <i data-lucide="users"></i>
+                Users
+            </a>
+
+            <a href="approvals.html" class="admin-nav-link">
+                <i data-lucide="badge-check"></i>
+                Approvals
+            </a>
+
+            <span class="nav-label">MANAGEMENT</span>
+
+            <a href="payments.html" class="admin-nav-link active">
+                <i data-lucide="wallet"></i>
+                Payments
+            </a>
+
+            <a href="subscriptions.html" class="admin-nav-link">
+                <i data-lucide="credit-card"></i>
+                Subscriptions
+            </a>
+
+            <span class="nav-label">WEBSITE</span>
+
+            <a href="../index.html" class="admin-nav-link">
+                <i data-lucide="globe"></i>
+                View Website
+            </a>
+
+        </nav>
+
+        <div class="admin-sidebar-bottom">
+
+            <button class="admin-nav-link" id="adminLogout">
+                <i data-lucide="log-out"></i>
+                Logout
+            </button>
+
+            <div class="admin-sidebar-footer">
+                <p>Developed by</p>
+                <strong>Lijalem Tamire</strong>
+                <span>Creative Hub</span>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+    <main class="admin-main">
+
+        <header class="admin-topbar">
+
+            <div class="topbar-left">
+
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i data-lucide="menu"></i>
+                </button>
+
+                <div>
+                    <h1>Payments</h1>
+                    <p>Monitor and manage transactions.</p>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <button class="admin-icon-button" id="notificationBtn">
+                    <i data-lucide="bell"></i>
+                </button>
+
+                <div class="topbar-admin">
+
+                    <div class="admin-avatar small">A</div>
+
+                    <div class="topbar-admin-info">
+                        <strong>Administrator</strong>
+                        <span>Admin Account</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <section class="admin-content">
+
+            <!-- STATISTICS -->
+            <div class="admin-stats-grid">
+
+                <div class="admin-stat-card">
+
+                    <div class="admin-stat-top">
+                        <span>Total Revenue</span>
+
+                        <div class="stat-icon green">
+                            <i data-lucide="wallet"></i>
+                        </div>
+                    </div>
+
+                    <h2 id="paymentRevenue">0 ETB</h2>
+
+                    <p class="stat-description">
+                        Successful transactions
+                    </p>
+
+                </div>
+
+
+                <div class="admin-stat-card">
+
+                    <div class="admin-stat-top">
+                        <span>Successful</span>
+
+                        <div class="stat-icon green">
+                            <i data-lucide="check-circle"></i>
+                        </div>
+                    </div>
+
+                    <h2 id="successfulPayments">0</h2>
+
+                    <p class="stat-description">
+                        Completed payments
+                    </p>
+
+                </div>
+
+
+                <div class="admin-stat-card">
+
+                    <div class="admin-stat-top">
+                        <span>Pending</span>
+
+                        <div class="stat-icon orange">
+                            <i data-lucide="clock"></i>
+                        </div>
+                    </div>
+
+                    <h2 id="pendingPayments">0</h2>
+
+                    <p class="stat-description">
+                        Awaiting confirmation
+                    </p>
+
+                </div>
+
+
+                <div class="admin-stat-card">
+
+                    <div class="admin-stat-top">
+                        <span>Failed</span>
+
+                        <div class="stat-icon orange">
+                            <i data-lucide="x-circle"></i>
+                        </div>
+                    </div>
+
+                    <h2 id="failedPayments">0</h2>
+
+                    <p class="stat-description">
+                        Failed transactions
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- TRANSACTIONS -->
+            <div class="admin-section">
+
+                <div class="admin-section-header">
+
+                    <div>
+                        <h2>Transactions</h2>
+                        <p>View payment history and transaction details.</p>
+                    </div>
+
+                    <button class="admin-primary-button" id="exportPayments">
+                        <i data-lucide="download"></i>
+                        Export CSV
+                    </button>
+
+                </div>
+
+
+                <!-- FILTERS -->
+                <div class="users-toolbar">
+
+                    <div class="admin-search">
+
+                        <i data-lucide="search"></i>
+
+                        <input
+                            type="text"
+                            id="paymentSearch"
+                            placeholder="Search transaction or customer..."
+                        >
+
+                    </div>
+
+
+                    <select id="paymentStatusFilter" class="admin-select">
+
+                        <option value="all">All Statuses</option>
+                        <option value="successful">Successful</option>
+                        <option value="pending">Pending</option>
+                        <option value="failed">Failed</option>
+                        <option value="refunded">Refunded</option>
+
+                    </select>
+
+
+                    <select id="paymentMethodFilter" class="admin-select">
+
+                        <option value="all">All Methods</option>
+                        <option value="Telebirr">Telebirr</option>
+                        <option value="CBE">CBE Birr</option>
+                        <option value="Bank Transfer">Bank Transfer</option>
+                        <option value="Card">Card</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- TABLE -->
+                <div class="admin-table-container">
+
+                    <table class="admin-table">
+
+                        <thead>
+
+                            <tr>
+                                <th>Transaction ID</th>
+                                <th>Customer</th>
+                                <th>Plan</th>
+                                <th>Amount</th>
+                                <th>Method</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="paymentsTableBody"></tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- PAGINATION -->
+                <div class="users-pagination">
+
+                    <span id="paymentPaginationInfo"></span>
+
+                    <div class="pagination-buttons">
+
+                        <button class="pagination-btn" id="paymentPrev">
+                            <i data-lucide="chevron-left"></i>
+                        </button>
+
+                        <span id="paymentPage">1</span>
+
+                        <button class="pagination-btn" id="paymentNext">
+                            <i data-lucide="chevron-right"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <footer class="admin-footer">
+
+            <p>
+                © <span id="currentYear"></span>
+                Ethiopian Creative Hub.
+            </p>
+
+            <p>
+                Developed by <strong>Lijalem Tamire</strong>
+            </p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
+<!-- PAYMENT DETAILS -->
+<div class="admin-modal-overlay" id="paymentModal">
+
+    <div class="admin-modal">
+
+        <div class="admin-modal-header">
+
+            <h2>Payment Details</h2>
+
+            <button class="modal-close" id="closePaymentModal">
+                <i data-lucide="x"></i>
+            </button>
+
+        </div>
+
+        <div class="admin-modal-body" id="paymentDetails"></div>
+
+    </div>
+
+</div>
+
+
+<div class="admin-toast" id="adminToast"></div>
+
+<script type="module" src="../js/payments-admin.js"></script>
+<script type="module" src="../js/admin.js"></script>
+
+<script>
+    lucide.createIcons();
+
+    document.getElementById("currentYear").textContent =
+        new Date().getFullYear();
+</script>
+
+</body>
+</html>

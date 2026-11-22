@@ -1,0 +1,765 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Creator Dashboard | Ethiopian Creative Hub</title>
+  <meta name="description" content="Manage your Ethiopian Creative Hub creator account, application, subscription and public portfolio.">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+
+  <style>
+    /* =========================================
+       PUBLIC PORTFOLIO SECTION
+    ========================================= */
+
+    .public-portfolio-section {
+      margin-top: 28px;
+      padding: 24px;
+      background: linear-gradient(135deg, #fff8ed, #fff1e8);
+      border: 1px solid rgba(242, 112, 85, 0.2);
+      border-radius: 18px;
+    }
+
+    .public-portfolio-info {
+      margin-bottom: 20px;
+    }
+
+    .public-portfolio-info h3 {
+      margin: 10px 0;
+      color: #17243b;
+      font-size: 22px;
+    }
+
+    .public-portfolio-info p {
+      color: #687386;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .public-portfolio-section .eyebrow {
+      color: #e76f51;
+    }
+
+    .portfolio-public-status {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px;
+      margin-bottom: 18px;
+      background: #fff;
+      border: 1px solid #e8e8e8;
+      border-radius: 12px;
+    }
+
+    .portfolio-public-status strong {
+      display: block;
+      color: #17243b;
+      margin-bottom: 6px;
+    }
+
+    .portfolio-public-status p {
+      margin: 0;
+      color: #687386;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    #portfolio-status-icon {
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .public-link-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 15px;
+      margin-bottom: 14px;
+      background: #fff;
+      border: 1px solid #e8e8e8;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .public-portfolio-url {
+      color: #e76f51;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .public-link-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .public-link-actions .btn {
+      flex: 1;
+      min-width: 140px;
+      text-align: center;
+      justify-content: center;
+    }
+
+    .portfolio-link-message {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #22845a;
+      line-height: 1.6;
+    }
+
+    .portfolio-link-message.error {
+      color: #c0392b;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    @media (max-width: 600px) {
+      .public-portfolio-section {
+        padding: 18px;
+      }
+
+      .public-link-actions {
+        flex-direction: column;
+      }
+
+      .public-link-actions .btn {
+        width: 100%;
+      }
+
+      .public-link-box {
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body class="dashboard-page">
+
+  <!-- HEADER -->
+  <header class="dashboard-header">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">E</span>
+      <span>Ethiopian Creative Hub</span>
+    </a>
+
+    <div class="dashboard-header-actions">
+      <a href="explore.html" class="btn btn-outline">
+        Explore Creators
+      </a>
+
+      <button
+        type="button"
+        id="logout-button"
+        class="btn btn-primary"
+      >
+        Logout
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN DASHBOARD -->
+  <main class="dashboard-container">
+
+    <!-- WELCOME -->
+    <section class="dashboard-welcome">
+      <div>
+        <span class="eyebrow">CREATOR WORKSPACE</span>
+
+        <h1>
+          Welcome back,
+          <span id="creator-name">Creator</span>
+        </h1>
+
+        <p>
+          Manage your creative profile, application and subscription.
+        </p>
+      </div>
+
+      <div class="account-status">
+        <span class="status-dot"></span>
+        <span id="account-status">Loading account...</span>
+      </div>
+    </section>
+
+    <!-- STATISTICS -->
+    <section class="dashboard-stats">
+
+      <article class="stat-card">
+        <span class="stat-icon" aria-hidden="true">01</span>
+        <div>
+          <p>Account Type</p>
+          <h3 id="account-type">Creator</h3>
+        </div>
+      </article>
+
+      <article class="stat-card">
+        <span class="stat-icon" aria-hidden="true">02</span>
+        <div>
+          <p>Application</p>
+          <h3 id="application-status">Not submitted</h3>
+        </div>
+      </article>
+
+      <article class="stat-card">
+        <span class="stat-icon" aria-hidden="true">03</span>
+        <div>
+          <p>Payment</p>
+          <h3 id="payment-status">Not paid</h3>
+        </div>
+      </article>
+
+      <article class="stat-card">
+        <span class="stat-icon" aria-hidden="true">04</span>
+        <div>
+          <p>Public Profile</p>
+          <h3 id="profile-status">Not published</h3>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- DASHBOARD GRID -->
+    <section class="dashboard-grid">
+
+      <!-- MAIN CONTENT -->
+      <div class="dashboard-main">
+
+        <!-- CREATOR APPLICATION -->
+        <article class="dashboard-card">
+
+          <div class="card-heading">
+            <div>
+              <span class="eyebrow">STEP 01</span>
+              <h2>Creator Application</h2>
+            </div>
+
+            <span class="status-badge" id="application-badge">
+              Not submitted
+            </span>
+          </div>
+
+          <p>
+            Tell us about your creative skills, professional experience
+            and portfolio. Our admin will review your application.
+          </p>
+
+          <a href="create-account.html" class="btn btn-primary">
+            Complete Application
+          </a>
+
+        </article>
+
+        <!-- SUBSCRIPTION -->
+        <article class="dashboard-card">
+
+          <div class="card-heading">
+            <div>
+              <span class="eyebrow">STEP 02</span>
+              <h2>Subscription &amp; Payment</h2>
+            </div>
+
+            <span class="status-badge" id="subscription-badge">
+              No active plan
+            </span>
+          </div>
+
+          <p>
+            Choose your creator plan and submit your Telebirr or CBE
+            transaction ID for manual payment verification.
+          </p>
+
+          <div class="payment-summary">
+
+            <div>
+              <small>Current Plan</small>
+              <strong id="current-plan">No plan selected</strong>
+            </div>
+
+            <div>
+              <small>Payment Verification</small>
+              <strong id="payment-verification">Not submitted</strong>
+            </div>
+
+          </div>
+
+          <a
+            href="pricing.html"
+            class="btn btn-primary subscription-link"
+          >
+            View Subscription Plans
+          </a>
+
+        </article>
+
+        <!-- MY PORTFOLIO -->
+        <article class="dashboard-card">
+
+          <div class="card-heading">
+            <div>
+              <span class="eyebrow">STEP 03</span>
+              <h2>My Portfolio</h2>
+            </div>
+
+            <span class="status-badge" id="portfolio-badge">
+              Not published
+            </span>
+          </div>
+
+          <p>
+            Add your best creative projects, work samples, profile image
+            and professional information.
+          </p>
+
+          <div class="card-actions">
+
+            <a href="create-portfolio.html" class="btn btn-primary">
+              Create Portfolio
+            </a>
+
+            <a href="edit-account.html" class="btn btn-outline">
+              Edit Profile
+            </a>
+
+          </div>
+
+          <!-- PUBLIC PORTFOLIO -->
+          <div
+            class="public-portfolio-section"
+            id="public-portfolio-section"
+          >
+
+            <div class="public-portfolio-info">
+
+              <span class="eyebrow">YOUR PUBLIC PORTFOLIO</span>
+
+              <h3>Share Your Portfolio with Clients</h3>
+
+              <p>
+                Your professional portfolio link will be available
+                when your payment is verified and your creator account
+                is approved by the administrator.
+              </p>
+
+            </div>
+
+            <!-- STATUS -->
+            <div
+              class="portfolio-public-status"
+              id="portfolio-public-status"
+              aria-live="polite"
+            >
+
+              <span id="portfolio-status-icon" aria-hidden="true">
+                🔒
+              </span>
+
+              <div>
+                <strong id="portfolio-status-title">
+                  Portfolio Not Published
+                </strong>
+
+                <p id="portfolio-status-description">
+                  Your public portfolio link will become available
+                  after payment verification and admin approval.
+                </p>
+              </div>
+
+            </div>
+
+            <!-- REAL LINK: HIDDEN UNTIL VERIFIED -->
+            <div id="public-portfolio-content" hidden>
+
+              <div class="public-link-box">
+
+                <span aria-hidden="true">🔗</span>
+
+                <a
+                  href="#"
+                  id="public-portfolio-url"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="public-portfolio-url"
+                ></a>
+
+              </div>
+
+              <div class="public-link-actions">
+
+                <button
+                  type="button"
+                  id="copy-portfolio-link"
+                  class="btn btn-primary"
+                >
+                  Copy Public Link
+                </button>
+
+                <a
+                  href="#"
+                  id="view-public-portfolio"
+                  class="btn btn-outline"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  View Portfolio ↗
+                </a>
+
+              </div>
+
+              <p
+                id="portfolio-link-message"
+                class="portfolio-link-message"
+                aria-live="polite"
+              ></p>
+
+            </div>
+
+          </div>
+
+        </article>
+
+      </div>
+
+      <!-- SIDEBAR -->
+      <aside class="dashboard-sidebar">
+
+        <!-- PROFILE CARD -->
+        <article class="dashboard-card profile-card">
+
+          <div class="profile-avatar" id="creator-avatar">
+            C
+          </div>
+
+          <h2 id="profile-name">Creator Name</h2>
+
+          <p id="profile-email">creator@example.com</p>
+
+          <span class="status-badge" id="creator-verification">
+            Not verified
+          </span>
+
+          <div class="profile-divider"></div>
+
+          <a href="edit-account.html" class="sidebar-link">
+            <span class="sidebar-link-icon" aria-hidden="true">EP</span>
+            Edit Profile
+          </a>
+
+          <a href="create-portfolio.html" class="sidebar-link">
+            <span class="sidebar-link-icon" aria-hidden="true">PF</span>
+            My Portfolio
+          </a>
+
+          <a
+            href="pricing.html"
+            id="subscription-link"
+            class="sidebar-link"
+          >
+            <span class="sidebar-link-icon" aria-hidden="true">SP</span>
+            Subscription
+          </a>
+
+          <a href="explore.html" class="sidebar-link">
+            <span class="sidebar-link-icon" aria-hidden="true">EX</span>
+            Explore Creators
+          </a>
+
+          <button
+            type="button"
+            id="sidebar-logout"
+            class="sidebar-link logout-link"
+          >
+            <span class="sidebar-link-icon" aria-hidden="true">LO</span>
+            Logout
+          </button>
+
+        </article>
+
+        <!-- SUPPORT -->
+        <article class="dashboard-card help-card">
+
+          <h3>Need Help?</h3>
+
+          <p>
+            Contact the Ethiopian Creative Hub team if you have
+            questions about your application or payment.
+          </p>
+
+          <a href="about.html">Contact Support →</a>
+
+        </article>
+
+      </aside>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="dashboard-footer">
+      &copy; 2026 Ethiopian Creative Hub.
+      <span>Developed by Lijalem Tamire</span>
+    </footer>
+
+  </main>
+
+  <!-- EXISTING AUTH SCRIPT -->
+  <script type="module" src="js/auth.js"></script>
+
+  <!-- PUBLIC PORTFOLIO LINK SCRIPT -->
+  <script>
+    "use strict";
+
+    /*
+      This function is called by js/auth.js
+      after it loads the creator account from Firestore.
+
+      Expected account fields:
+      approvalStatus
+      paymentStatus
+      isPublic
+      publicProfileUrl
+    */
+
+    window.updatePublicPortfolio = function (account) {
+
+      const statusIcon =
+        document.getElementById("portfolio-status-icon");
+
+      const statusTitle =
+        document.getElementById("portfolio-status-title");
+
+      const statusDescription =
+        document.getElementById("portfolio-status-description");
+
+      const publicContent =
+        document.getElementById("public-portfolio-content");
+
+      const publicURL =
+        document.getElementById("public-portfolio-url");
+
+      const viewButton =
+        document.getElementById("view-public-portfolio");
+
+      const copyButton =
+        document.getElementById("copy-portfolio-link");
+
+      const message =
+        document.getElementById("portfolio-link-message");
+
+      if (!statusIcon || !publicContent) {
+        return;
+      }
+
+      publicContent.hidden = true;
+
+      if (message) {
+        message.textContent = "";
+        message.classList.remove("error");
+      }
+
+      /*
+        No creator account
+      */
+      if (!account) {
+
+        statusIcon.textContent = "🔒";
+
+        statusTitle.textContent =
+          "Portfolio Not Published";
+
+        statusDescription.textContent =
+          "Create your professional creator account to get started.";
+
+        return;
+      }
+
+      /*
+        Check payment verification
+      */
+      const paymentVerified =
+        account.paymentStatus === "successful";
+
+      if (!paymentVerified) {
+
+        statusIcon.textContent = "💳";
+
+        statusTitle.textContent =
+          "Payment Verification Required";
+
+        statusDescription.textContent =
+          "Your public portfolio will become available after your payment has been verified.";
+
+        return;
+      }
+
+      /*
+        Check admin approval
+      */
+      const adminApproved =
+        account.approvalStatus === "approved";
+
+      if (!adminApproved) {
+
+        statusIcon.textContent = "⏳";
+
+        statusTitle.textContent =
+          "Waiting for Admin Approval";
+
+        statusDescription.textContent =
+          "Your payment has been verified. Your creator account is waiting for admin approval.";
+
+        return;
+      }
+
+      /*
+        Check public activation
+      */
+      if (account.isPublic !== true) {
+
+        statusIcon.textContent = "🔒";
+
+        statusTitle.textContent =
+          "Portfolio Not Published";
+
+        statusDescription.textContent =
+          "Your account is approved, but your public portfolio has not been activated.";
+
+        return;
+      }
+
+      /*
+        Read actual URL saved in Firestore
+      */
+      const realPublicURL =
+        account.publicProfileUrl;
+
+      if (
+        typeof realPublicURL !== "string" ||
+        !realPublicURL.trim()
+      ) {
+
+        statusIcon.textContent = "⚠️";
+
+        statusTitle.textContent =
+          "Public Link Not Available";
+
+        statusDescription.textContent =
+          "Your account is approved, but the public portfolio URL has not been configured.";
+
+        return;
+      }
+
+      /*
+        Validate URL
+      */
+      let parsedURL;
+
+      try {
+        parsedURL = new URL(realPublicURL);
+      } catch (error) {
+
+        statusIcon.textContent = "⚠️";
+
+        statusTitle.textContent =
+          "Invalid Public Link";
+
+        statusDescription.textContent =
+          "The public portfolio URL saved for this account is invalid. Please contact support.";
+
+        return;
+      }
+
+      if (
+        parsedURL.protocol !== "https:" &&
+        parsedURL.hostname !== "localhost"
+      ) {
+
+        statusIcon.textContent = "⚠️";
+
+        statusTitle.textContent =
+          "Invalid Public Link";
+
+        statusDescription.textContent =
+          "The portfolio URL must use a secure HTTPS connection.";
+
+        return;
+      }
+
+      /*
+        Portfolio is live
+      */
+      statusIcon.textContent = "🌐";
+
+      statusTitle.textContent =
+        "Your Portfolio is Live!";
+
+      statusDescription.textContent =
+        "Your professional portfolio is available to clients. Copy and share your link.";
+
+      publicContent.hidden = false;
+
+      publicURL.textContent = realPublicURL;
+      publicURL.href = realPublicURL;
+
+      viewButton.href = realPublicURL;
+
+      /*
+        Copy real public URL
+      */
+      copyButton.onclick = async function () {
+
+        try {
+
+          await navigator.clipboard.writeText(
+            realPublicURL
+          );
+
+          copyButton.textContent =
+            "Copied Successfully ✓";
+
+          if (message) {
+            message.textContent =
+              "Your public portfolio link has been copied successfully.";
+
+            message.classList.remove("error");
+          }
+
+          setTimeout(function () {
+            copyButton.textContent =
+              "Copy Public Link";
+          }, 2500);
+
+        } catch (error) {
+
+          console.error(
+            "Copy public portfolio link error:",
+            error
+          );
+
+          if (message) {
+            message.textContent =
+              "Unable to copy automatically. Please copy the link manually.";
+
+            message.classList.add("error");
+          }
+
+        }
+
+      };
+
+    };
+
+    /*
+      Default state until Firebase account loads
+    */
+    window.updatePublicPortfolio(null);
+
+  </script>
+
+</body>
+</html>
